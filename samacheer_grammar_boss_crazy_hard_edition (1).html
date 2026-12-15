@@ -1,0 +1,1394 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Samacheer Grammar Boss — 9th Std Crazy Hard Edition</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+        }
+      }
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.6); }
+    .fade-in { animation: fadeIn 0.2s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hl {
+      padding: 0.1rem 0.38rem;
+      border-radius: 0.35rem;
+      font-weight: 700;
+    }
+    .dark .hl { background: rgba(245, 158, 11, 0.18); color: #fcd34d; }
+    html:not(.dark) .hl { background: #fef3c7; color: #b45309; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebar-backdrop" onclick="toggleSidebar(false)" class="fixed inset-0 bg-slate-950/70 backdrop-blur-sm z-40 hidden lg:hidden"></div>
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-[1600px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <button onclick="toggleSidebar()" aria-label="Toggle Menu" class="lg:hidden p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div class="flex items-center gap-2.5 truncate">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-500 to-rose-600 flex items-center justify-center text-white font-black text-base shadow-sm shrink-0">9</div>
+          <div class="truncate">
+            <div class="flex items-center gap-2">
+              <h1 class="font-extrabold text-base sm:text-lg tracking-tight leading-tight truncate">Samacheer Grammar Boss</h1>
+              <span class="hidden xl:inline-block text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-600 dark:text-rose-400 border border-rose-500/30">Crazy Hard</span>
+            </div>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">TN Class 9 State Board • 14 Topics • 140+ HOTS CBA Qs</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Global Mastery Bar -->
+      <div class="hidden md:flex items-center gap-3 flex-1 max-w-md mx-4">
+        <div class="flex-1">
+          <div class="flex justify-between text-xs font-semibold mb-1">
+            <span class="text-slate-600 dark:text-slate-300">Boss Mastery</span>
+            <span id="global-progress-text" class="text-amber-600 dark:text-amber-400">0 / 140 (0%)</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+            <div id="global-progress-bar" class="h-full bg-gradient-to-r from-amber-500 via-orange-500 to-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+        <div id="global-score-badge" class="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-xs font-bold whitespace-nowrap">
+          Score: 0/0
+        </div>
+      </div>
+
+      <!-- Right Actions -->
+      <div class="flex items-center gap-2">
+        <button id="jump-quiz-btn" onclick="jumpToQuiz()" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold shadow-sm transition">
+          <span>Jump to Quiz</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
+        </button>
+        <button onclick="toggleTheme()" id="theme-toggle" title="Toggle Dark/Light Theme" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-amber-400 transition">
+          <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          <svg class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Workspace -->
+  <div class="flex-1 max-w-[1600px] w-full mx-auto flex relative">
+    <!-- Left Sidebar -->
+    <aside id="sidebar" class="fixed lg:sticky top-16 left-0 z-50 lg:z-20 w-72 sm:w-80 h-[calc(100vh-4rem)] bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out">
+      <div class="p-3 border-b border-slate-200 dark:border-slate-800 space-y-2">
+        <!-- Boss Mock Exam CTA -->
+        <button onclick="openMockExam()" class="w-full flex items-center justify-between gap-2 px-3.5 py-3 rounded-xl bg-gradient-to-r from-rose-600 via-orange-600 to-amber-500 hover:brightness-110 text-white font-bold text-xs sm:text-sm shadow-md transition">
+          <span class="flex items-center gap-2 truncate">
+            <span>💀</span>
+            <span class="truncate">Boss Mock Exam (25 Qs)</span>
+          </span>
+          <span class="text-[10px] uppercase bg-black/25 px-2 py-0.5 rounded-full shrink-0">HOTS</span>
+        </button>
+
+        <!-- Mobile Progress -->
+        <div class="md:hidden bg-slate-100 dark:bg-slate-800/70 rounded-xl p-2.5">
+          <div class="flex justify-between text-xs font-semibold mb-1">
+            <span>Boss Mastery</span>
+            <span id="mobile-progress-text" class="text-amber-600 dark:text-amber-400">0/140</span>
+          </div>
+          <div class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+            <div id="mobile-progress-bar" class="h-full bg-gradient-to-r from-amber-500 to-emerald-500 rounded-full transition-all" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Topic List -->
+      <nav id="sidebar-nav" class="flex-1 overflow-y-auto p-3 space-y-1">
+        <!-- Populated by JS -->
+      </nav>
+
+      <!-- Footer -->
+      <div class="p-3 border-t border-slate-200 dark:border-slate-800 text-center">
+        <button onclick="showResetAllConfirm()" class="text-xs text-slate-500 hover:text-rose-500 dark:text-slate-400 dark:hover:text-rose-400 font-semibold transition">
+          Reset All Saved Progress
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main id="main-content" class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 max-w-5xl mx-auto w-full">
+      <!-- Populated by JS -->
+    </main>
+  </div>
+
+  <!-- Custom Confirm Modal (No native alert/confirm) -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-sm w-full p-6 shadow-2xl fade-in">
+      <h3 class="text-lg font-bold mb-2">Reset All Boss Progress?</h3>
+      <p class="text-sm text-slate-600 dark:text-slate-400 mb-5">This clears all saved answers across all 14 topics. Are you sure?</p>
+      <div class="flex justify-end gap-2">
+        <button onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">Cancel</button>
+        <button onclick="confirmResetAll()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-rose-600 hover:bg-rose-500 text-white transition">Yes, Reset All</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+// ============================================================================
+// 14 SAMACHEER KALVI CLASS 9 MODULES — ULTRA-HARD / HOTS EDITION (140 Qs)
+// ============================================================================
+const MODULES = [
+  // --------------------------------------------------------------------------
+  // 1. HOMONYMS (10 CRAZY HARD Qs)
+  // --------------------------------------------------------------------------
+  {
+    id: 'homonyms',
+    num: 1,
+    title: 'Homonyms (Advanced Literary & Context Traps)',
+    shortTitle: 'Homonyms',
+    rulesHtml: `
+      <p class="mb-3"><strong>True Homonyms</strong> share the <strong>exact same spelling AND pronunciation</strong>, yet represent completely unrelated words with distinct meanings and parts of speech.</p>
+      <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+        <table class="w-full text-xs sm:text-sm text-left">
+          <thead class="bg-slate-100 dark:bg-slate-800/80 text-xs uppercase text-slate-600 dark:text-slate-300">
+            <tr><th class="px-3 py-2">Word</th><th class="px-3 py-2">Common Meaning</th><th class="px-3 py-2">HOTS / Board Exam Meaning</th></tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+            <tr><td class="px-3 py-2 font-bold">brook</td><td class="px-3 py-2">A small natural stream (Noun)</td><td class="px-3 py-2">To tolerate or endure, usually negative (Verb)</td></tr>
+            <tr><td class="px-3 py-2 font-bold">grave</td><td class="px-3 py-2">Burial place (Noun)</td><td class="px-3 py-2">Serious, solemn, or critical (Adjective)</td></tr>
+            <tr><td class="px-3 py-2 font-bold">fast</td><td class="px-3 py-2">Quick / abstain from food</td><td class="px-3 py-2">Firmly fixed, loyal, or non-fading (Adj/Adv)</td></tr>
+            <tr><td class="px-3 py-2 font-bold">capital</td><td class="px-3 py-2">Chief city / invested money</td><td class="px-3 py-2">Punishable by death / uppercase / excellent</td></tr>
+            <tr><td class="px-3 py-2 font-bold">flag</td><td class="px-3 py-2">National banner (Noun)</td><td class="px-3 py-2">To grow tired, weak, or droop (Verb)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    `,
+    memoryTrick: `<strong>HOMO = Same, NYM = Name.</strong> In 9th Std HOTS questions, look at the <strong>part of speech</strong> around the blank or underlined word—if "brook" follows "will not", it MUST be a verb ("tolerate"), not a stream!`,
+    trapAlert: `<strong>Heteronym Trap!</strong> Words like <em>desert</em> (abandon vs arid land), <em>minute</em> (tiny vs 60 seconds), and <em>row</em> (argument vs line) are spelled the same (homographs) but pronounced differently—always check the exact contextual sense!`,
+    examples: [
+      `The strict principal <span class="hl">brooked</span> (tolerated) no indiscipline beside the babbling <span class="hl">brook</span> (stream).`,
+      `The doctor wore a <span class="hl">grave</span> (serious) expression as he stood near the old <span class="hl">grave</span> (tomb).`,
+      `Her enthusiasm began to <span class="hl">flag</span> (weaken) after carrying the heavy <span class="hl">flag</span> (banner) for miles.`
+    ],
+    questions: [
+      { q: `In "The headmaster will brook no excuses for tardiness," what does "brook" mean?`, opts: ['A narrow mountain stream', 'Tolerate or put up with', 'Record in a register', 'Investigate thoroughly'], ans: 1, exp: 'Used as a transitive verb in negative constructions, "brook" means to tolerate or endure.' },
+      { q: `In "The patient is in grave condition after the accident," which homonym meaning applies?`, opts: ['A burial trench', 'Carved or engraved', 'Critically serious and alarming', 'A low musical accent'], ans: 2, exp: 'As an adjective before "condition", "grave" means extremely serious or life-threatening.' },
+      { q: `Identify the meaning of "fast" in "Make sure the boat is tied fast to the pier before the storm hits."`, opts: ['Moving at high velocity', 'Abstaining from food', 'Firmly and securely fixed', 'Ahead of standard time'], ans: 2, exp: '"Fast" as an adverb/adjective here means firmly fixed or immovable (as in "hold fast" or "color-fast").' },
+      { q: `In "By afternoon, the marathon runners' energy began to flag," what does "flag" mean?`, opts: ['Signal with a cloth banner', 'Mark with a sticky label', 'Decline in strength or become tired', 'Pave with flat stones'], ans: 2, exp: 'As an intransitive verb, "flag" means to droop, weaken, or lose enthusiasm.' },
+      { q: `In "Treason was historically treated as a capital offense," what is the meaning of "capital"?`, opts: ['Located in the main city', 'Involving financial assets', 'Punishable by the death penalty', 'Written in uppercase letters'], ans: 2, exp: 'A "capital offense/crime" is one punishable by death.' },
+      { q: `Choose the sentence where "novel" is used as an ADJECTIVE rather than a NOUN:`, opts: ['She finished reading a detective novel.', 'The scientist proposed a novel approach to desalination.', 'His debut novel won a national award.', 'Every library stocks classic novels.'], ans: 1, exp: 'Before the noun "approach", "novel" is an adjective meaning new, original, or unusual.' },
+      { q: `In "The magistrate decided to table the motion until the next session," what does "table" mean (British/Indian English)?`, opts: ['Postpone indefinitely', 'Present formally for discussion', 'Write down in columns', 'Place on wooden furniture'], ans: 1, exp: 'In British/Indian parliamentary usage, "to table a motion" means to submit it formally for consideration.' },
+      { q: `In "Only a few stalks of wheat remained after the hailstorm," vs "A leopard stalks its prey silently," the word "stalk" shifts from:`, opts: ['Verb to Adjective', 'Noun (plant stem) to Verb (pursue stealthily)', 'Adverb to Noun', 'Noun (argument) to Verb'], ans: 1, exp: '"Stalks of wheat" uses "stalk" as a noun (stem); "stalks its prey" uses it as a verb (hunts stealthily).' },
+      { q: `In "The judge refused to sanction the illegal demolition," what does "sanction" mean here?`, opts: ['Impose a trade penalty on', 'Give official approval or permission for', 'Punish severely', 'Cancel publicly'], ans: 1, exp: '"Sanction" is a famous contronym/homonym: here it means to grant official authorization (whereas "impose sanctions" means penalties).' },
+      { q: `What does "mean" signify in "Even in their adversity, they never resorted to mean tricks"?`, opts: ['Signify or intend', 'Average value', 'Petty, dishonorable, or malicious', 'Middle point'], ans: 2, exp: 'As an adjective describing "tricks", "mean" means ignoble, petty, or unkind.' }
+    ]
+  },
+
+  // --------------------------------------------------------------------------
+  // 2. HOMOPHONES (10 CRAZY HARD Qs)
+  // --------------------------------------------------------------------------
+  {
+    id: 'homophones',
+    num: 2,
+    title: 'Homophones (High-Confusion Exam Pairs)',
+    shortTitle: 'Homophones',
+    rulesHtml: `
+      <p class="mb-3"><strong>Homophones</strong> sound identical (or nearly identical) but have different spellings and meanings. 9th Std exams test advanced vocabulary pairs beyond basic <em>there/their</em>:</p>
+      <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+        <table class="w-full text-xs sm:text-sm text-left">
+          <thead class="bg-slate-100 dark:bg-slate-800/80 text-xs uppercase text-slate-600 dark:text-slate-300">
+            <tr><th class="px-3 py-2">Pair</th><th class="px-3 py-2">Meaning A</th><th class="px-3 py-2">Meaning B</th></tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+            <tr><td class="px-3 py-2 font-bold">elicit / illicit</td><td class="px-3 py-2"><strong>elicit (v):</strong> draw out a response</td><td class="px-3 py-2"><strong>illicit (adj):</strong> illegal / forbidden</td></tr>
+            <tr><td class="px-3 py-2 font-bold">council / counsel</td><td class="px-3 py-2"><strong>council (n):</strong> governing committee</td><td class="px-3 py-2"><strong>counsel (n/v):</strong> advice / advisor</td></tr>
+            <tr><td class="px-3 py-2 font-bold">discrete / discreet</td><td class="px-3 py-2"><strong>discrete (adj):</strong> separate, distinct</td><td class="px-3 py-2"><strong>discreet (adj):</strong> tactful, careful</td></tr>
+            <tr><td class="px-3 py-2 font-bold">censure / censor</td><td class="px-3 py-2"><strong>censure (v/n):</strong> harsh criticism</td><td class="px-3 py-2"><strong>censor (v/n):</strong> suppress/cut content</td></tr>
+            <tr><td class="px-3 py-2 font-bold">allusion / illusion</td><td class="px-3 py-2"><strong>allusion (n):</strong> indirect reference</td><td class="px-3 py-2"><strong>illusion (n):</strong> false perception</td></tr>
+          </tbody>
+        </table>
+      </div>
+    `,
+    memoryTrick: `• <strong>ILL</strong>icit = <strong>ILL</strong>egal.<br/>• Dis<strong>CREET</strong> keeps a secr<strong>ET</strong> (E's stay together); Dis<strong>CRETE</strong> has an <strong>E</strong> separating the T's (separate parts!).<br/>• <strong>A</strong>llusion = <strong>A</strong>uthor's reference; <strong>I</strong>llusion = <strong>I</strong>maginary trick.`,
+    trapAlert: `<strong>Double-Blank Homophone Trap:</strong> Exams love putting both words in one sentence (e.g., <em>canvas/canvass</em>, <em>ascent/assent</em>). Always check the part of speech of EACH blank independently!`,
+    examples: [
+      `The detective tried to <span class="hl">elicit</span> (draw out) details about the <span class="hl">illicit</span> (illegal) trade.`,
+      `Volunteers carried <span class="hl">canvas</span> (cloth) bags while they went door-to-door to <span class="hl">canvass</span> (solicit votes).`,
+      `The mountaineers needed the leader's <span class="hl">assent</span> (approval) before beginning their steep <span class="hl">ascent</span> (climb).`
+    ],
+    questions: [
+      { q: `The prosecutor's sharp questioning failed to ______ any confession regarding the ______ smuggling ring.`, opts: ['illicit / elicit', 'elicit / illicit', 'elicit / elicit', 'illicit / illicit'], ans: 1, exp: 'Elicit (verb) = draw out a response; illicit (adjective) = unlawful.' },
+      { q: `The student ______ sought wise ______ from the school counselor before drafting the charter.`, opts: ['counsel / council', 'council / counsel', 'counsel / counsel', 'council / council'], ans: 1, exp: 'Council = elected committee; counsel = guidance/advice.' },
+      { q: `The curriculum is divided into five ______ modules, and teachers must remain ______ about exam paper contents.`, opts: ['discreet / discrete', 'discrete / discreet', 'discrete / discrete', 'discreet / discreet'], ans: 1, exp: 'Discrete = separate/distinct; discreet = tactful and keeping secrets.' },
+      { q: `The parliament voted to ______ the minister for negligence, while the film board decided to ______ two violent scenes.`, opts: ['censor / censure', 'censure / censor', 'censure / censure', 'censor / censor'], ans: 1, exp: 'Censure = express severe disapproval; censor = ban/remove objectionable parts.' },
+      { q: `The poet's subtle ______ to Greek mythology created the ______ of an ancient prophecy.`, opts: ['illusion / allusion', 'allusion / illusion', 'elusion / allusion', 'allusion / elusion'], ans: 1, exp: 'Allusion = indirect literary reference; illusion = deceptive appearance.' },
+      { q: `Campaigners hung a huge ______ banner outside the hall before going out to ______ for votes.`, opts: ['canvass / canvas', 'canvas / canvass', 'canvass / canvass', 'canvas / canvas'], ans: 1, exp: 'Canvas (noun/adj) = heavy woven cloth; canvass (verb) = campaign/solicit support.' },
+      { q: `Once the Governor gave his formal ______, the expedition began its perilous ______ up Kanchenjunga.`, opts: ['ascent / assent', 'assent / ascent', 'accent / ascent', 'assent / accent'], ans: 1, exp: 'Assent = official agreement; ascent = upward climb.' },
+      { q: `Heavy rains may ______ traffic flow, though the long-term ______ on groundwater will be beneficial.`, opts: ['effect / affect', 'affect / effect', 'affect / affect', 'effect / effect'], ans: 1, exp: 'Affect (verb) = influence; effect (noun) = result.' },
+      { q: `A ______ scholar was invited to speak on the ______ arrival of the monsoon.`, opts: ['eminent / imminent', 'imminent / eminent', 'immanent / eminent', 'eminent / immanent'], ans: 0, exp: 'Eminent = famous and respected; imminent = about to happen very soon.' },
+      { q: `The monarch was ______ from the throne after a ______ of forty turbulent years.`, opts: ['reigned / deposed', 'deposed / reign', 'disposed / rein', 'deposed / rein'], ans: 1, exp: 'Deposed = removed from power; reign = period of royal rule (not "rein", a horse strap).' }
+    ]
+  },
+
+  // --------------------------------------------------------------------------
+  // 3. PREFIXES (10 CRAZY HARD Qs)
+  // --------------------------------------------------------------------------
+  {
+    id: 'prefixes',
+    num: 3,
+    title: 'Prefixes (Assimilation Rules & Semantic Traps)',
+    shortTitle: 'Prefixes',
+    rulesHtml: `
+      <p class="mb-3">Prefixes attach to the front of roots. In 9th Std exams, <strong>phonetic assimilation</strong> and <strong>false-negative traps</strong> are heavily tested:</p>
+      <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+        <table class="w-full text-xs sm:text-sm text-left">
+          <thead class="bg-slate-100 dark:bg-slate-800/80 text-xs uppercase text-slate-600 dark:text-slate-300">
+            <tr><th class="px-3 py-2">Prefix</th><th class="px-3 py-2">Rule / Meaning</th><th class="px-3 py-2">Tricky Board Words</th></tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+            <tr><td class="px-3 py-2 font-bold">il- / im- / ir-</td><td class="px-3 py-2">Assimilated forms of <em>in-</em> (not)</td><td class="px-3 py-2">illegible, illicit, impartial, irreproachable, irretrievable</td></tr>
+            <tr><td class="px-3 py-2 font-bold">dis- vs un-</td><td class="px-3 py-2"><strong>dis-</strong> = impartial / opposite; <strong>un-</strong> = lacking</td><td class="px-3 py-2"><strong>disinterested</strong> (unbiased) vs <strong>uninterested</strong> (bored)</td></tr>
+            <tr><td class="px-3 py-2 font-bold">mal- / mis-</td><td class="px-3 py-2"><strong>mal-</strong> = bad/evil; <strong>mis-</strong> = wrongly</td><td class="px-3 py-2">malpractice, malnutrition, misappropriate, misnomer</td></tr>
+            <tr><td class="px-3 py-2 font-bold">en- / em-</td><td class="px-3 py-2">Forms verbs ("cause to be")</td><td class="px-3 py-2">embitter, empower, endanger, enlighten</td></tr>
+          </tbody>
+        </table>
+      </div>
+    `,
+    memoryTrick: `<strong>"IMP-ILL-IRR"</strong> for assimilation before M/P, L, and R. And remember: <strong>in-</strong> in <em>inflammable</em> means <strong>"in/into" (catches fire easily!)</strong>—its opposite is <strong>NON-flammable</strong>!`,
+    trapAlert: `<strong>Classic Board Trap:</strong> <em>Inflammable</em> does NOT mean "not flammable"—it means <strong>easily set on fire</strong>! Similarly, <em>disinterested</em> means <strong>impartial/fair</strong>, NOT bored (<em>uninterested</em>).`,
+    examples: [
+      `A judge must remain <span class="hl">disinterested</span> (impartial), never <span class="hl">uninterested</span> (bored) in the evidence.`,
+      `Keep petrol away from sparks because it is highly <span class="hl">inflammable</span> (easily ignited).`,
+      `The doctor's handwriting was completely <span class="hl">illegible</span> (unreadable).`
+    ],
+    questions: [
+      { q: `Which word means "easily catches fire" rather than "incapable of burning"?`, opts: ['Non-flammable', 'Inflammable', 'Unflammable', 'Disflammable'], ans: 1, exp: 'Here "in-" means "into" (from Latin inflammare = to set on fire). Its opposite is "non-flammable".' },
+      { q: `A mediator in a dispute must be completely ______ so that neither party feels cheated.`, opts: ['uninterested', 'disinterested', 'misinterested', 'non-interested'], ans: 1, exp: '"Disinterested" means unbiased and impartial; "uninterested" means bored or indifferent.' },
+      { q: `Choose the correct negative prefix to form the opposite of "reproachable" (faultless):`, opts: ['unreproachable', 'inreproachable', 'irreproachable', 'disreproachable'], ans: 2, exp: 'Roots starting with "r" assimilate "in-" into "ir-" → irreproachable.' },
+      { q: `What does the prefix "mal-" signify in "malpractice" and "malicious"?`, opts: ['Excessive', 'Bad, wrongful, or evil', 'Beforehand', 'Across'], ans: 1, exp: '"Mal-" (from Latin malus) means bad, ill, or wrongful.' },
+      { q: `Which prefix converts the noun "courage" and adjective "bitter" into VERBS?`, opts: ['in- / im-', 'en- / em-', 'un- / dis-', 're- / pre-'], ans: 1, exp: 'en- + courage = encourage; em- + bitter = embitter (em- is used before b/p/m).' },
+      { q: `Choose the correct negative form of "legible" (clear enough to read):`, opts: ['unlegible', 'inlegible', 'illegible', 'dislegible'], ans: 2, exp: 'Roots starting with "l" assimilate "in-" into "il-" → illegible.' },
+      { q: `What does "misnomer" mean based on its prefix "mis-"?`, opts: ['A famous author', 'A wrong or inaccurate name/designation', 'A duplicate name', 'A secret alias'], ans: 1, exp: '"Mis-" (wrongly) + "nomer" (name) = an inaccurate or misleading name.' },
+      { q: `Which prefix means "against" or "opposite" in "counterproductive"?`, opts: ['sub-', 'counter-', 'trans-', 'inter-'], ans: 1, exp: '"Counter-" means against or contrary to (producing the opposite of the desired effect).' },
+      { q: `Choose the correct opposite of "partial" (biased):`, opts: ['unpartial', 'dispartial', 'impartial', 'inpartial'], ans: 2, exp: 'Roots starting with "p" assimilate "in-" into "im-" → impartial.' },
+      { q: `In "antebellum" vs "anti-war", what is the difference between "ante-" and "anti-"?`, opts: ['Both mean "against"', '"ante-" means before; "anti-" means against', '"ante-" means after; "anti-" means before', 'Both mean "before"'], ans: 1, exp: '"Ante-" (Latin) = before (antebellum = before the war); "anti-" (Greek) = against.' }
+    ]
+  },
+
+  // --------------------------------------------------------------------------
+  // 4. SUFFIXES (10 CRAZY HARD Qs)
+  // --------------------------------------------------------------------------
+  {
+    id: 'suffixes',
+    num: 4,
+    title: 'Suffixes (Derivational Shifts & Spelling Traps)',
+    shortTitle: 'Suffixes',
+    rulesHtml: `
+      <p class="mb-3"><strong>Derivational Suffixes</strong> change a word's grammatical category (Noun ↔ Verb ↔ Adjective ↔ Adverb). Watch spelling mutations when adding suffixes!</p>
+      <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+        <table class="w-full text-xs sm:text-sm text-left">
+          <thead class="bg-slate-100 dark:bg-slate-800/80 text-xs uppercase text-slate-600 dark:text-slate-300">
+            <tr><th class="px-3 py-2">Target Class</th><th class="px-3 py-2">High-Yield Suffixes</th><th class="px-3 py-2">Spelling / Form Shifts</th></tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+            <tr><td class="px-3 py-2 font-bold text-sky-500">Abstract Nouns</td><td class="px-3 py-2">-ance/-ence, -ity, -dom, -ship, -cy</td><td class="px-3 py-2">persevere → perseverance; abundant → abundance; sincere → sincerity</td></tr>
+            <tr><td class="px-3 py-2 font-bold text-emerald-500">Adjectives</td><td class="px-3 py-2">-able/-ible, -eous/-ious, -ic, -ary</td><td class="px-3 py-2">courage → courageous (keep 'e'!); contempt → contemptible; mystery → mysterious</td></tr>
+            <tr><td class="px-3 py-2 font-bold text-amber-500">Verbs</td><td class="px-3 py-2">-ify, -ize/-ise, -en, -ate</td><td class="px-3 py-2">clarity → clarify; strength → strengthen; captive → captivate</td></tr>
+            <tr><td class="px-3 py-2 font-bold text-purple-500">Adverbs</td><td class="px-3 py-2">-ly, -wise, -ward(s)</td><td class="px-3 py-2">clock → clockwise; back → backward; whole → wholly (drop 'e'!)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    `,
+    memoryTrick: `<strong>"Keep the E before -ABLE / -OUS after C or G!"</strong><br/><em>notice + able = noticeable</em>, <em>courage + ous = courageous</em> (keeps the soft 'c'/'g' sound!).`,
+    trapAlert: `<strong>"-LY Adjective Trap":</strong> Not every word ending in <em>-ly</em> is an adverb! <em>Cowardly, friendly, scholarly, miserly</em> are <strong>ADJECTIVES</strong> (formed from Noun + -ly).`,
+    examples: [
+      `Despite the <span class="hl">perseverance</span> (noun) of the crew, the storm proved <span class="hl">catastrophic</span> (adj).`,
+      `Her <span class="hl">courageous</span> (adj — keeps 'e') act saved three lives.`,
+      `He spoke in a <span class="hl">cowardly</span> (adjective, NOT adverb!) manner.`
+    ],
+    questions: [
+      { q: `Choose the correctly spelled adjective formed from "courage" + "-ous":`, opts: ['couragous', 'courageous', 'couragious', 'courageus'], ans: 1, exp: 'Retain the silent "e" after "g" so the "g" stays soft (/dʒ/) → courageous.' },
+      { q: `Which word ending in "-ly" is an ADJECTIVE rather than an ADVERB?`, opts: ['Rapidly', 'Miserly', 'Silently', 'Gently'], ans: 1, exp: 'Noun (miser) + -ly = Adjective (miserly). The others are Adjective + -ly = Adverb.' },
+      { q: `Choose the correct abstract noun formed from the verb "persevere":`, opts: ['perseverence', 'perseverance', 'perseveration', 'perseverement'], ans: 1, exp: 'Persevere takes "-ance" → perseverance.' },
+      { q: `Which suffix transforms the noun "terror" into a VERB?`, opts: ['-ous', '-ify', '-ment', '-some'], ans: 1, exp: 'Terror + -ify = terrify (verb).' },
+      { q: `Choose the correctly spelled adjective meaning "deserving contempt":`, opts: ['contemptable', 'contemptible', 'contemptuous', 'contemptful'], ans: 1, exp: '"Contemptible" means despicable/deserving scorn; "contemptuous" means showing scorn.' },
+      { q: `What is the correctly spelled adverb formed from "whole" + "-ly"?`, opts: ['wholely', 'wholly', 'wholy', 'wholily'], ans: 1, exp: '"Whole" drops the final "e" before "-ly" → wholly.' },
+      { q: `Which suffix turns "strength" into a VERB?`, opts: ['-ify', '-en', '-ize', '-ate'], ans: 1, exp: 'Strength + -en = strengthen (verb).' },
+      { q: `Identify the noun suffix in "bureaucracy" and "aristocracy":`, opts: ['-acy', '-cy (meaning rule/government)', '-y', '-cracy'], ans: 3, exp: '"-cracy" (from Greek kratos) means rule or government by a specified group.' },
+      { q: `Choose the correct adjective form of "mystery":`, opts: ['mysterous', 'mysterious', 'mysteryful', 'mysteric'], ans: 1, exp: 'Change "y" to "i" and add "-ous" → mysterious.' },
+      { q: `Which word is formed with a suffix meaning "having the nature of / resembling"?`, opts: ['Childish', 'Childhood', 'Childless', 'Children'], ans: 0, exp: '"-ish" on a noun (childish, foolish, bookish) means having the qualities of.' }
+    ]
+  },
+
+  // --------------------------------------------------------------------------
+  // 5. ANAGRAMS (10 CRAZY HARD Qs)
+  // --------------------------------------------------------------------------
+  {
+    id: 'anagrams',
+    num: 5,
+    title: 'Anagrams (Olympiad Vocabulary & Phrase Transpositions)',
+    shortTitle: 'Anagrams',
+    rulesHtml: `
+      <p class="mb-3">An <strong>Anagram</strong> rearranges <strong>every single letter</strong> of a source word/phrase to create a new valid word/phrase—no letters added, dropped, or repeated beyond their original count.</p>
+      <ul class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm">
+        <li><strong>Step 1 (Length Check):</strong> Instantly eliminate any option with a different total letter count.</li>
+        <li><strong>Step 2 (Rare Letter Check):</strong> Track unique consonants first (e.g., <em>X, Z, Q, K, V, W, Y, C</em>).</li>
+        <li><strong>Step 3 (Vowel Inventory):</strong> Verify exact A-E-I-O-U counts match.</li>
+      </ul>
+    `,
+    memoryTrick: `<strong>"Rare Consonants First!"</strong> Don't check common letters like E or S first—check rare letters like <strong>C, M, G, V, Y</strong> to eliminate 3 distractors in 3 seconds.`,
+    trapAlert: `<strong>Near-Anagram Distractors:</strong> HOTS exams include options with 8 out of 9 letters matching (e.g., <em>ORCHESTRA</em> vs <em>CHARIOTS</em>). Always verify 100% of letters!`,
+    examples: [
+      `<span class="hl">ASTRONOMER</span> (10) ↔ <span class="hl">MOON STARER</span> (10)`,
+      `<span class="hl">TRIANGLE</span> (8) ↔ <span class="hl">INTEGRAL</span> (8)`,
+      `<span class="hl">ORCHESTRA</span> (9) ↔ <span class="hl">CARTHORSE</span> (9)`
+    ],
+    questions: [
+      { q: `Which mathematical/academic word is a true anagram of "TRIANGLE"?`, opts: ['RELATING', 'INTEGRAL', 'ALERTING', 'All of these'], ans: 3, exp: 'TRIANGLE, RELATING, INTEGRAL, and ALERTING all share the exact 8 letters A-E-G-I-L-N-R-T!' },
+      { q: `Find the exact 9-letter anagram of "ORCHESTRA":`, opts: ['CARTHORSE', 'CHARIOTS', 'SCORCHER', 'ROASTERS'], ans: 0, exp: 'ORCHESTRA (A-C-E-H-O-R-R-S-T) rearranges into CARTHORSE.' },
+      { q: `Which phrase is a famous 10-letter anagram of "ASTRONOMER"?`, opts: ['MOON STARER', 'STAR ROAMER', 'MARS ORBIT', 'NOON MASTER'], ans: 0, exp: 'ASTRONOMER (A-E-M-N-O-O-R-R-S-T) = MOON STARER.' },
+      { q: `Find the exact 10-letter anagram of "DICTIONARY":`, opts: ['INDICATORY', 'ORDINARY', 'CONDITION', 'DIRECTION'], ans: 0, exp: 'DICTIONARY (A-C-D-I-I-N-O-R-T-Y) rearranges into INDICATORY.' },
+      { q: `Which word is a true 7-letter anagram of "ADMIRER"?`, opts: ['MARRIED', 'DREAMER', 'REMAINS', 'ADMIRED'], ans: 0, exp: 'ADMIRER (A-D-E-I-M-R-R) rearranges into MARRIED.' },
+      { q: `Find the exact 12-letter phrase anagram of "CONVERSATION":`, opts: ['VOICES RANT ON', 'CONSERVATION', 'Both A and B', 'Neither A nor B'], ans: 2, exp: 'CONVERSATION (12 letters) anagrams to both CONSERVATION and VOICES RANT ON!' },
+      { q: `Which word is a true 8-letter anagram of "STEALING"?`, opts: ['SLATEING', 'GENITALS', 'SIGNALED', 'ENTAILS'], ans: 1, exp: 'STEALING (A-E-G-I-L-N-S-T) rearranges into GENITALS (and GELATINS).' },
+      { q: `Find the exact 7-letter anagram of "TEACHER":`, opts: ['CHEATER', 'REACHED', 'CHARTER', 'CHAPTER'], ans: 0, exp: 'TEACHER (A-C-E-E-H-R-T) rearranges into CHEATER (and HECTARE).' },
+      { q: `Which 8-letter word is an exact anagram of "DISCOUNT"?`, opts: ['CONDUITS', 'DUCTIONS', 'CAUTIONS', 'NOCTURNS'], ans: 0, exp: 'DISCOUNT (C-D-I-N-O-S-T-U) rearranges into CONDUITS.' },
+      { q: `Find the exact 9-letter anagram of "EDUCATION":`, opts: ['CAUTIONED', 'AUCTIONED', 'Both A and B', 'EDUCATING'], ans: 2, exp: 'EDUCATION (A-C-D-E-I-N-O-T-U) anagrams into both CAUTIONED and AUCTIONED!' }
+    ]
+  },
+
+  // --------------------------------------------------------------------------
+  // 6. PREPOSITIONS (10 CRAZY HARD Qs)
+  // --------------------------------------------------------------------------
+  {
+    id: 'prepositions',
+    num: 6,
+    title: 'Prepositions (Time, Place, Movement & Subtle Exceptions)',
+    shortTitle: 'Prepositions',
+    rulesHtml: `
+      <p class="mb-3">9th Std HOTS preposition questions test subtle contrasts that trip up even fluent speakers:</p>
+      <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+        <table class="w-full text-xs sm:text-sm text-left">
+          <thead class="bg-slate-100 dark:bg-slate-800/80 text-xs uppercase text-slate-600 dark:text-slate-300">
+            <tr><th class="px-3 py-2">Contrast Pair</th><th class="px-3 py-2">Exact Distinction</th></tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+            <tr><td class="px-3 py-2 font-bold">in time vs on time</td><td class="px-3 py-2"><strong>in time</strong> = early enough before a deadline | <strong>on time</strong> = punctual, exact scheduled minute</td></tr>
+            <tr><td class="px-3 py-2 font-bold">by vs until (till)</td><td class="px-3 py-2"><strong>by</strong> = deadline for a single action | <strong>until</strong> = continuous state lasting up to a point</td></tr>
+            <tr><td class="px-3 py-2 font-bold">between vs among</td><td class="px-3 py-2"><strong>between</strong> = used even for 3+ items when named individually or in reciprocal treaties! | <strong>among</strong> = collective group</td></tr>
+            <tr><td class="px-3 py-2 font-bold">since vs for vs during</td><td class="px-3 py-2"><strong>since</strong> + point of time (with Perfect tense) | <strong>for</strong> + duration | <strong>during</strong> + named event/period</td></tr>
+            <tr><td class="px-3 py-2 font-bold">at the end vs in the end</td><td class="px-3 py-2"><strong>at the end (of)</strong> = literal physical/time conclusion | <strong>in the end</strong> = finally / after everything</td></tr>
+          </tbody>
+        </table>
+      </div>
+    `,
+    memoryTrick: `<strong>"Named = BETWEEN, Group = AMONG"</strong>: Even if there are 4 countries, if they are individually named (<em>between India, Japan, Australia, and the US</em>), use <strong>BETWEEN</strong>!`,
+    trapAlert: `<strong>"Since" Tense Trap:</strong> Never use Simple Past in the main clause with <em>since + point of time</em>! Say <em>"I <strong>have not seen</strong> him since Monday"</em> (✅), NEVER <em>"I did not see him since Monday"</em> (❌).`,
+    examples: [
+      `We arrived at the station just <span class="hl">in time</span> (early enough) to catch the train, which left <span class="hl">on time</span> (punctually at 6:00).`,
+      `A trade treaty was signed <span class="hl">between</span> (individually named!) India, Sri Lanka, and the Maldives.`,
+      `Submit the project <span class="hl">by</span> Friday; the lab remains open <span class="hl">until</span> 6 PM.`
+    ],
+    questions: [
+      { q: `A historic maritime agreement was signed ______ India, Japan, Australia, and the United States.`, opts: ['among', 'between', 'within', 'amidst'], ans: 1, exp: 'Rule: Use "between" even for three or more entities when they are individually named or involved in a mutual/reciprocal relationship.' },
+      { q: `We reached the auditorium just ______ to find seats before the curtain rose, and the play began strictly ______.`, opts: ['on time / in time', 'in time / on time', 'at time / by time', 'by time / on time'], ans: 1, exp: '"In time" = early enough before it was too late; "on time" = at the exact scheduled hour.' },
+      { q: `You must submit your lab journal ______ Monday morning; the portal will stay open ______ midnight on Sunday.`, opts: ['until / by', 'by / until', 'since / for', 'during / by'], ans: 1, exp: '"By" marks a deadline for completing an action; "until" marks how long a continuous state lasts.' },
+      { q: `______ the end of the novel, the hero dies, though ______ the end, his sacrifice inspires a revolution.`, opts: ['In / at', 'At / in', 'By / on', 'On / at'], ans: 1, exp: '"At the end of + noun" refers to the literal final part; "in the end" is an idiom meaning "eventually/finally".' },
+      { q: `Several students fainted ______ the afternoon assembly because they had been standing ______ two hours.`, opts: ['for / during', 'during / for', 'since / for', 'during / since'], ans: 1, exp: '"During" precedes a named event/period (the assembly); "for" precedes a duration (two hours).' },
+      { q: `He has been living in Coimbatore ______ 2018, and he hasn't visited his hometown ______ last Diwali.`, opts: ['for / since', 'since / since', 'since / for', 'from / since'], ans: 1, exp: 'Both "2018" and "last Diwali" are specific starting points in time, so both take "since".' },
+      { q: `The fugitive swam ______ the raging river, crept ______ the dense undergrowth, and slipped ______ a deserted barn.`, opts: ['through / across / in', 'across / through / into', 'into / across / through', 'over / along / at'], ans: 1, exp: 'Across (surface from side to side), through (3D dense space), into (motion from outside to inside).' },
+      { q: `The old painting was found hidden ______ the floorboards ______ a pile of dusty manuscripts.`, opts: ['under / between', 'beneath / among', 'below / between', 'underneath / amidst of'], ans: 1, exp: '"Beneath" fits directly under a surface, and "among" fits a collective heap of manuscripts.' },
+      { q: `Choose the grammatically CORRECT sentence:`, opts: ['I did not meet him since he left Chennai.', 'I have not met him since he left Chennai.', 'I am not meeting him since he left Chennai.', 'I had not met him since he leaves Chennai.'], ans: 1, exp: '"Since + Simple Past clause" requires Present Perfect (have not met) in the main clause.' },
+      { q: `Divide the prize money equally ______ the two finalists, or distribute it ______ all the participants.`, opts: ['among / between', 'between / among', 'between / between', 'among / among'], ans: 1, exp: '"Between" for two specific people; "among" for a collective group.' }
+    ]
+  },
+
+  // --------------------------------------------------------------------------
+  // 7. PREPOSITIONAL VERBS (10 CRAZY HARD Qs)
+  // --------------------------------------------------------------------------
+  {
+    id: 'prepositional-verbs',
+    num: 7,
+    title: 'Prepositional Verbs (Mandatory Collocations)',
+    shortTitle: 'Prepositional Verbs',
+    rulesHtml: `
+      <p class="mb-3">A <strong>Prepositional Verb</strong> pairs a verb with a fixed preposition that governs an object. Changing the preposition either makes the sentence wrong or completely alters the meaning:</p>
+      <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+        <table class="w-full text-xs sm:text-sm text-left">
+          <thead class="bg-slate-100 dark:bg-slate-800/80 text-xs uppercase text-slate-600 dark:text-slate-300">
+            <tr><th class="px-3 py-2">Verb + Preposition</th><th class="px-3 py-2">Usage / Contrast</th></tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+            <tr><td class="px-3 py-2 font-bold">abide by / comply with</td><td class="px-3 py-2">Both mean obey rules (NEVER "abide with rules" or "comply to")</td></tr>
+            <tr><td class="px-3 py-2 font-bold">abstain from / refrain from</td><td class="px-3 py-2">Hold back from doing something (+ V-ing / Noun)</td></tr>
+            <tr><td class="px-3 py-2 font-bold">accuse OF vs charge WITH</td><td class="px-3 py-2"><em>accused <strong>of</strong> theft</em> vs <em>charged <strong>with</strong> theft</em></td></tr>
+            <tr><td class="px-3 py-2 font-bold">agree WITH / TO / ON</td><td class="px-3 py-2"><strong>with</strong> a person | <strong>to</strong> a proposal | <strong>on</strong> a shared plan</td></tr>
+            <tr><td class="px-3 py-2 font-bold">consist OF vs consist IN</td><td class="px-3 py-2"><strong>consist of</strong> = composed of parts | <strong>consist in</strong> = lies/exists in (essence)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    `,
+    memoryTrick: `<strong>"Preposition Pairings":</strong><br/>• <strong>C</strong>omply <strong>W</strong>ith = <strong>A</strong>bide <strong>B</strong>y.<br/>• <strong>P</strong>refer X <strong>TO</strong> Y (NEVER "prefer X than Y"!).<br/>• <strong>D</strong>eprive <strong>OF</strong> = <strong>A</strong>ccuse <strong>OF</strong> = <strong>C</strong>onsist <strong>OF</strong>.`,
+    trapAlert: `<strong>"Prefer...Than" Trap:</strong> Even top students write <em>"I prefer tea than coffee"</em>—WRONG! Always use <strong>prefer + noun/gerund + TO + noun/gerund</strong>.`,
+    examples: [
+      `All citizens must <span class="hl">abide by</span> the constitution and <span class="hl">comply with</span> safety regulations.`,
+      `True wisdom <span class="hl">consists in</span> (lies in) knowing how little one knows.`,
+      `The suspect was <span class="hl">accused of</span> forgery and formally <span class="hl">charged with</span> fraud.`
+    ],
+    questions: [
+      { q: `Every member of the expedition must ______ the safety protocol and ______ the leader's directives.`, opts: ['abide with / comply to', 'abide by / comply with', 'abide to / comply by', 'abide in / comply with'], ans: 1, exp: 'Fixed collocations: "abide by" and "comply with".' },
+      { q: `The defense lawyer argued that his client was wrongfully ______ treason and ______ espionage.`, opts: ['charged of / accused with', 'accused of / charged with', 'accused for / charged of', 'charged for / accused on'], ans: 1, exp: 'You are "accused OF" a crime, but "charged WITH" a crime.' },
+      { q: `True happiness ______ contentment rather than material wealth.`, opts: ['consists of', 'consists in', 'consists with', 'consists on'], ans: 1, exp: '"Consist of" = made up of components; "consist in" = have as its essential nature/essence.' },
+      { q: `Doctors advised the patient to ______ caffeine and ______ strenuous exercise for a month.`, opts: ['abstain of / refrain to', 'abstain from / refrain from', 'abstain with / refrain of', 'abstain to / refrain from'], ans: 1, exp: 'Both "abstain" and "refrain" take the preposition "from".' },
+      { q: `I ______ reading historical biographies ______ watching fictional soap operas.`, opts: ['prefer / than', 'prefer / to', 'prefer / over than', 'prefer / from'], ans: 1, exp: '"Prefer" takes "to" (never "than").' },
+      { q: `The committee members agreed ______ the chairperson, agreed ______ the revised budget, and finally agreed ______ a launch date.`, opts: ['to / with / on', 'with / to / on', 'on / with / to', 'with / on / to'], ans: 1, exp: 'Agree WITH a person, agree TO a proposal/terms, agree ON a common point/date.' },
+      { q: `No government may ______ citizens ______ their fundamental right to free speech.`, opts: ['deprive / from', 'deprive / of', 'deprive / with', 'deprive / off'], ans: 1, exp: '"Deprive" always pairs with "of" (deprive someone of something).' },
+      { q: `You should never ______ false promises; instead, ______ those who have proven trustworthy.`, opts: ['rely at / confide to', 'rely on / confide in', 'rely in / confide on', 'rely with / confide with'], ans: 1, exp: '"Rely on" and "confide in" (trust someone with secrets) are fixed prepositional verbs.' },
+      { q: `She was so ______ her research that she remained completely ______ the thunderstorm outside.`, opts: ['absorbed in / oblivious to', 'absorbed with / oblivious of', 'absorbed at / oblivious from', 'absorbed on / oblivious with'], ans: 0, exp: '"Absorbed in" (deeply engrossed) and "oblivious to/of" (unaware of).' },
+      { q: `Why did the Principal ______ my request for an extension without even reading the letter?`, opts: ['dispense of', 'dispense with', 'dispose to', 'disapprove on'], ans: 1, exp: '"Dispense with" means to do without or get rid of.' }
+    ]
+  },
+
+  // --------------------------------------------------------------------------
+  // 8. DEGREES OF COMPARISON (10 CRAZY HARD Qs)
+  // --------------------------------------------------------------------------
+  {
+    id: 'degrees',
+    num: 8,
+    title: 'Degrees of Comparison (TN Board Transformation & Latin Traps)',
+    shortTitle: 'Degrees of Comparison',
+    rulesHtml: `
+      <p class="mb-3">TN Class 9 Samacheer Kalvi exams test <strong>three transformation patterns</strong> plus <strong>Latin comparatives</strong>:</p>
+      <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+        <table class="w-full text-xs sm:text-sm text-left">
+          <thead class="bg-slate-100 dark:bg-slate-800/80 text-xs uppercase text-slate-600 dark:text-slate-300">
+            <tr><th class="px-3 py-2">Pattern</th><th class="px-3 py-2">Positive</th><th class="px-3 py-2">Comparative</th><th class="px-3 py-2">Superlative</th></tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+            <tr><td class="px-3 py-2 font-bold">Type 1 (#1 Unique)</td><td class="px-3 py-2">No other + sing. N + as/so...as</td><td class="px-3 py-2">Comp + than any other + sing. N</td><td class="px-3 py-2">the + Sup + sing. N</td></tr>
+            <tr><td class="px-3 py-2 font-bold">Type 2 (Top Group)</td><td class="px-3 py-2">Very few + plural N + as...as</td><td class="px-3 py-2">Comp + than most/many other + plural N</td><td class="px-3 py-2">one of the + Sup + plural N</td></tr>
+            <tr><td class="px-3 py-2 font-bold">Type 3 (Not the best)</td><td class="px-3 py-2">Some other + plural N + at least as...as</td><td class="px-3 py-2">not + Comp + than some other + plural N</td><td class="px-3 py-2">not the + Sup + of all + plural N</td></tr>
+          </tbody>
+        </table>
+      </div>
+    `,
+    memoryTrick: `<strong>"Latin -IOR = TO (Never THAN!)"</strong>: Words ending in <strong>-ior</strong> (<em>senior, junior, superior, inferior, prior, anterior, posterior</em>) NEVER take "more" and NEVER take "than"—they always take <strong>TO</strong>!`,
+    trapAlert: `<strong>"Any Other" Exclusion Trap:</strong> Saying <em>"Shakespeare is greater than any dramatist"</em> is WRONG because Shakespeare IS a dramatist (he can't be greater than himself!). You MUST say <em>"than <strong>any other</strong> dramatist"</em>.`,
+    examples: [
+      `This silk is <span class="hl">superior to</span> (NOT "more superior than"!) the imported variety.`,
+      `<em>Very few</em> Indian scientists are as celebrated as C.V. Raman ↔ C.V. Raman is <em>one of the most celebrated</em> Indian scientists.`,
+      `Of the two candidates, Meera is <span class="hl">the more eloquent</span> (use "the + comparative" for 2!).`
+    ],
+    questions: [
+      { q: `Choose the grammatically FLAWLESS sentence:`, opts: ['This microprocessor is more superior than the older model.', 'This microprocessor is superior than the older model.', 'This microprocessor is superior to the older model.', 'This microprocessor is the most superior to the older model.'], ans: 2, exp: 'Latin comparatives ending in "-ior" (superior, junior, senior, inferior) take "to", never "more" or "than".' },
+      { q: `Transform into Comparative: "Very few classical languages in the world are as ancient as Tamil."`, opts: ['Tamil is more ancient than any other classical language in the world.', 'Tamil is more ancient than most other classical languages in the world.', 'Tamil is the most ancient classical language in the world.', 'Tamil is ancienter than many other classical languages.'], ans: 1, exp: '"Very few + plural noun" transforms into "comparative + than most/many other + plural noun".' },
+      { q: `Transform into Positive: "Mount Everest is the highest peak in the Himalayas."`, opts: ['No other peaks in the Himalayas are as high as Mount Everest.', 'No other peak in the Himalayas is as high as Mount Everest.', 'Very few peaks in the Himalayas are as high as Mount Everest.', 'No other peak in the Himalayas is higher as Mount Everest.'], ans: 1, exp: '"No other" is followed by a SINGULAR noun ("peak") and singular verb ("is").' },
+      { q: `Spot the grammatically CORRECT sentence:`, opts: ['Kalidasa is greater than any dramatist in Sanskrit.', 'Kalidasa is greater than any other dramatist in Sanskrit.', 'Kalidasa is the greater than any other dramatist in Sanskrit.', 'Kalidasa is more great than any other dramatist in Sanskrit.'], ans: 1, exp: 'When comparing a member within the same group, "any other" is mandatory to exclude the subject itself.' },
+      { q: `Of the two twin brothers, Arjun is ______ and also ______ in age by ten minutes.`, opts: ['the tallest / the oldest', 'the taller / the elder', 'taller / older', 'the taller / the oldest'], ans: 1, exp: 'When comparing exactly TWO people with "of the two", use "the + comparative"; "elder" is used for siblings.' },
+      { q: `We cannot proceed any ______ until we receive ______ instructions from headquarters.`, opts: ['farther / farther', 'further / further', 'farther / further', 'further / farther'], ans: 1, exp: '"Further" means additional/metaphorical advancement (both blanks here); "farther" refers strictly to physical distance.' },
+      { q: `Transform into Superlative: "Some other poets are at least as inspiring as Tagore."`, opts: ['Tagore is not one of the most inspiring poets.', 'Tagore is not the most inspiring of all poets.', 'Tagore is the least inspiring of all poets.', 'No other poet is as inspiring as Tagore.'], ans: 1, exp: 'Type 3 ("Some other... at least as... as") transforms into "not the + superlative + of all".' },
+      { q: `Between tea and coffee, the ______ is my morning choice, though I arrived ______ than usual today.`, opts: ['later / latter', 'latter / later', 'latest / latter', 'latter / latest'], ans: 1, exp: '"Latter" = second of two mentioned items; "later" = comparative of late (time).' },
+      { q: `Which word CANNOT be used in the comparative or superlative degree because its meaning is already absolute?`, opts: ['Brilliant', 'Unique', 'Difficult', 'Narrow'], ans: 1, exp: 'Absolute adjectives like "unique", "perfect", "eternal", and "universal" should not take "more/most" in formal grammar.' },
+      { q: `Choose the correct Positive degree equivalent of: "lead is heavier than any other metal."`, opts: ['No other metal is so heavy as lead.', 'Very few metals are as heavy as lead.', 'No other metals are as heavy as lead.', 'Lead is as heavy as any other metal.'], ans: 0, exp: 'In negative Positive sentences ("No other..."), both "so + positive + as" and "as + positive + as" are valid with singular noun + verb.' }
+    ]
+  },
+
+  // --------------------------------------------------------------------------
+  // 9. CLAUSES & SUB-TOPICS (10 CRAZY HARD Qs)
+  // --------------------------------------------------------------------------
+  {
+    id: 'clauses',
+    num: 9,
+    title: 'Clauses (Noun, Adjective & Adverb Sub-Types)',
+    shortTitle: 'Clauses & Sub-topics',
+    rulesHtml: `
+      <p class="mb-3">A <strong>Subordinate Clause</strong> has a Subject + Finite Verb and functions inside a complex sentence as a <strong>Noun</strong>, <strong>Adjective</strong>, or <strong>Adverb</strong>:</p>
+      <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+        <table class="w-full text-xs sm:text-sm text-left">
+          <thead class="bg-slate-100 dark:bg-slate-800/80 text-xs uppercase text-slate-600 dark:text-slate-300">
+            <tr><th class="px-3 py-2">Clause Type</th><th class="px-3 py-2">Sub-Types &amp; Functions</th><th class="px-3 py-2">Tricky Connectors</th></tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+            <tr><td class="px-3 py-2 font-bold text-sky-500">Noun Clause</td><td class="px-3 py-2">Subject, Object of verb, Object of preposition, Subject Complement, Appositive</td><td class="px-3 py-2">that, what, whoever, whether, how, why</td></tr>
+            <tr><td class="px-3 py-2 font-bold text-emerald-500">Adjective (Relative)</td><td class="px-3 py-2">Restrictive (essential, no commas) vs Non-Restrictive (extra info, commas, uses <em>which</em>)</td><td class="px-3 py-2">who, whom, whose, which, that, where/when (after noun!)</td></tr>
+            <tr><td class="px-3 py-2 font-bold text-amber-500">Adverb Clause</td><td class="px-3 py-2">Time, Place, Reason, Condition, Concession, Purpose (<em>lest...should</em>), Result (<em>so...that</em>)</td><td class="px-3 py-2">although, whereas, unless, lest, as though, provided</td></tr>
+          </tbody>
+        </table>
+      </div>
+    `,
+    memoryTrick: `<strong>"WHERE / WHEN" Double-Agent Rule:</strong><br/>• <em>I know the village <strong>where he grew up</strong></em> → modifies noun "village" = <strong>Adjective Clause</strong>!<br/>• <em>He lives <strong>where his ancestors settled</strong></em> → modifies verb "lives" = <strong>Adverb Clause of Place</strong>!<br/>• <em>Tell me <strong>where he lives</strong></em> → object of "tell" = <strong>Noun Clause</strong>!`,
+    trapAlert: `<strong>"Lest...Should" Trap:</strong> The conjunction <em>lest</em> ("for fear that") is already negative—NEVER follow it with <em>not</em>, and always pair it with <strong>should</strong> (<em>"Walk carefully lest you <strong>should</strong> fall"</em>).`,
+    examples: [
+      `The rumour <span class="hl">that the exam was postponed</span> proved false. (<strong>Noun Clause in Apposition</strong> to "rumour")`,
+      `Walk quietly <span class="hl">lest you should wake the baby</span>. (<strong>Adverb Clause of Purpose</strong>)`,
+      `The city <span class="hl">where the conference is held</span> is coastal. (<strong>Adjective Clause</strong> modifying "city")`
+    ],
+    questions: [
+      { q: `Identify the exact clause type: "The news [that the satellite had entered orbit] thrilled the nation."`, opts: ['Adjective Clause', 'Noun Clause in Apposition to "news"', 'Adverb Clause of Reason', 'Independent Clause'], ans: 1, exp: '"that the satellite had entered orbit" restates/defines the abstract noun "news" (not a relative pronoun replacing a noun) → Noun Clause in Apposition.' },
+      { q: `Identify the clause: "Walk steadily on the wet tiles [lest you should slip]."`, opts: ['Adverb Clause of Condition', 'Adverb Clause of Purpose', 'Adjective Clause', 'Noun Clause'], ans: 1, exp: '"Lest" introduces negative purpose ("so that you do not slip") → Adverb Clause of Purpose.' },
+      { q: `Contrast the two underlined clauses:\n1. "I visited the town [where Tagore stayed]."\n2. "I will follow you [wherever you go]."`, opts: ['1 = Adverb Clause; 2 = Adjective Clause', '1 = Adjective Clause; 2 = Adverb Clause of Place', 'Both are Noun Clauses', 'Both are Adverb Clauses'], ans: 1, exp: 'In (1), "where Tagore stayed" modifies the noun "town" (Adjective Clause). In (2), "wherever you go" modifies the verb "follow" (Adverb Clause of Place).' },
+      { q: `Identify the clause: "[Whoever solves this riddle first] will win the trophy."`, opts: ['Adjective Clause', 'Adverb Clause of Condition', 'Noun Clause (Subject of sentence)', 'Main Clause'], ans: 2, exp: 'The entire clause acts as the Subject of the verb "will win" (replace with "He/She") → Noun Clause.' },
+      { q: `Identify the clause: "He spoke [as though he knew every secret of the universe]."`, opts: ['Adverb Clause of Manner', 'Adverb Clause of Concession', 'Noun Clause', 'Adjective Clause'], ans: 0, exp: '"As though" / "as if" answers HOW he spoke → Adverb Clause of Manner.' },
+      { q: `Identify the clause: "She was [so exhausted that she could barely stand]."`, opts: ['Adverb Clause of Reason', 'Adverb Clause of Result / Consequence', 'Adverb Clause of Purpose', 'Noun Clause'], ans: 1, exp: '"so + adjective + that..." expresses the result/consequence of her exhaustion.' },
+      { q: `Which sentence contains a NON-RESTRICTIVE Adjective Clause (correctly punctuated)?`, opts: ['The students who cheated were disqualified.', 'My grandfather, who is eighty-five, still jogs daily.', 'The book that you recommended is sold out.', 'Anyone who arrives late will miss the briefing.'], ans: 1, exp: 'Since a person has one paternal/maternal grandfather in context, "who is eighty-five" adds non-essential extra info and is set off by commas.' },
+      { q: `Identify the function of the Noun Clause in: "Success depends on [how consistently you practice]."`, opts: ['Subject of the verb', 'Direct Object of the verb', 'Object of the Preposition "on"', 'Adjective Complement'], ans: 2, exp: 'The clause immediately follows the preposition "on" and serves as its object.' },
+      { q: `Identify the clause: "[Whereas urban areas grew rapidly], rural populations declined."`, opts: ['Adverb Clause of Time', 'Adverb Clause of Contrast / Concession', 'Adjective Clause', 'Noun Clause'], ans: 1, exp: '"Whereas" contrasts two facts → Adverb Clause of Contrast/Concession.' },
+      { q: `Choose the grammatically CORRECT completion: "You will not be permitted inside the hall ______ you carry your hall ticket."`, opts: ['lest', 'unless', 'whereas', 'as though'], ans: 1, exp: '"Unless" means "if not" and introduces a negative condition.' }
+    ]
+  },
+
+  // --------------------------------------------------------------------------
+  // 10. PHRASES (10 CRAZY HARD Qs)
+  // --------------------------------------------------------------------------
+  {
+    id: 'phrases',
+    num: 10,
+    title: 'Phrases (Syntactic Structure & Functional Analysis)',
+    shortTitle: 'Phrases (N/V/Prep)',
+    rulesHtml: `
+      <p class="mb-3">A <strong>Phrase</strong> is a syntactic constituent lacking a Subject + Finite Verb pair. HOTS questions ask you to identify both the <strong>type of phrase</strong> and its <strong>grammatical role</strong>:</p>
+      <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+        <table class="w-full text-xs sm:text-sm text-left">
+          <thead class="bg-slate-100 dark:bg-slate-800/80 text-xs uppercase text-slate-600 dark:text-slate-300">
+            <tr><th class="px-3 py-2">Phrase</th><th class="px-3 py-2">Internal Structure</th><th class="px-3 py-2">HOTS Function Trap</th></tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+            <tr><td class="px-3 py-2 font-bold text-sky-500">Noun Phrase (NP)</td><td class="px-3 py-2">Pre-modifiers + <strong>Head Noun</strong> + Post-modifiers (PP/Participle)</td><td class="px-3 py-2">Can embed a PP inside it: <em>[The man <u>in the black coat</u>]</em> is a single giant NP!</td></tr>
+            <tr><td class="px-3 py-2 font-bold text-emerald-500">Verb Phrase (VP)</td><td class="px-3 py-2">Modal + Perfect + Progressive + Passive + <strong>Main Verb</strong></td><td class="px-3 py-2">Can have up to 4 auxiliaries: <em>might have been being watched</em></td></tr>
+            <tr><td class="px-3 py-2 font-bold text-amber-500">Prepositional Phrase (PP)</td><td class="px-3 py-2"><strong>Preposition</strong> + Noun Phrase (Object)</td><td class="px-3 py-2">Acts as <strong>Adjective</strong> (modifies noun) OR <strong>Adverb</strong> (modifies verb)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    `,
+    memoryTrick: `<strong>"Embedded PP Test":</strong> If a Prepositional Phrase can move to the front of the sentence, it's <strong>Adverbial</strong> (<em><u>In the morning</u>, he left</em>). If moving it sounds absurd, it's locked to a Noun as an <strong>Adjectival PP</strong> (<em>The book <u>on the table</u></em>).`,
+    trapAlert: `<strong>Split Verb Phrase Trap:</strong> Adverbs like <em>never, already, carefully</em> often sit INSIDE a Verb Phrase (<em>"has <u>never</u> been defeated"</em>). The adverb is NOT part of the auxiliary/main verb chain!`,
+    examples: [
+      `<span class="hl">The ancient manuscript discovered in the cave</span> belongs to the museum. (Entire subject = <strong>Noun Phrase</strong>; Head = <em>manuscript</em>)`,
+      `The bridge <span class="hl">must have been destroyed</span> by the flood. (4-word <strong>Verb Phrase</strong>)`,
+      `The portrait <span class="hl">above the fireplace</span> (Adjectival PP) was painted <span class="hl">in the eighteenth century</span> (Adverbial PP).`
+    ],
+    questions: [
+      { q: `In "[All those priceless antique coins from the Chola dynasty] were auctioned," what is the HEAD NOUN of the bracketed Noun Phrase?`, opts: ['antique', 'coins', 'Chola', 'dynasty'], ans: 1, exp: '"coins" is the head noun; "All those priceless antique" are pre-modifiers and "from the Chola dynasty" is a post-modifying PP.' },
+      { q: `Identify the exact VERB PHRASE in: "The suspect could not have been hiding in the attic."`, opts: ['could not have been hiding', 'could have been hiding', 'have been hiding', 'could not have'], ans: 1, exp: '"not" is a negative adverb; the pure Verb Phrase consists of Modal (could) + Auxiliary (have) + Auxiliary (been) + Main Verb (hiding).' },
+      { q: `Compare the two bracketed Prepositional Phrases:\n1. "The signal [from the lighthouse] guided the ship."\n2. "The ship sailed [toward the lighthouse]."`, opts: ['1 = Adverbial PP; 2 = Adjectival PP', '1 = Adjectival PP; 2 = Adverbial PP', 'Both are Adjectival PPs', 'Both are Noun Phrases'], ans: 1, exp: 'In (1), "from the lighthouse" modifies the noun "signal" (Adjectival). In (2), "toward the lighthouse" modifies the verb "sailed" (Adverbial).' },
+      { q: `Identify the bracketed structure: "Dr. Kalam, [a visionary aerospace scientist], inspired millions."`, opts: ['Adverbial Prepositional Phrase', 'Appositive Noun Phrase', 'Participial Phrase', 'Subordinate Clause'], ans: 1, exp: '"a visionary aerospace scientist" is a Noun Phrase placed beside "Dr. Kalam" to rename/identify him (Appositive NP).' },
+      { q: `Which of the following is a COMPLEX PREPOSITIONAL PHRASE?`, opts: ['In spite of the torrential downpour', 'Had been diligently working', 'The extraordinarily talented violinist', 'Although the weather deteriorated'], ans: 0, exp: '"In spite of" is a compound/complex preposition followed by its noun phrase object "the torrential downpour".' },
+      { q: `In "She gave [her younger brother] [a brand-new telescope]," the two bracketed Noun Phrases function respectively as:`, opts: ['Subject and Direct Object', 'Indirect Object and Direct Object', 'Direct Object and Subject Complement', 'Object of Preposition and Appositive'], ans: 1, exp: '"her younger brother" receives the telescope (Indirect Object); "a brand-new telescope" is what was given (Direct Object).' },
+      { q: `Why is "[Running across the slippery courtyard]" NOT a Verb Phrase in "Running across the slippery courtyard, he fell"?`, opts: ['Because it has no auxiliary verb', 'Because "Running" is a non-finite participle heading a Participial Phrase', 'Because "courtyard" is a noun', 'It IS a finite Verb Phrase'], ans: 1, exp: 'A grammatical Verb Phrase serves as the predicate verb of a clause; here "Running..." is a non-finite participial phrase modifying "he".' },
+      { q: `Identify the syntactic category of "[under the impression that we had won]" in "He was under the impression that we had won."`, opts: ['Verb Phrase', 'Prepositional Phrase functioning as Subject Complement', 'Noun Phrase', 'Adverb Clause'], ans: 1, exp: 'Headed by the preposition "under", this Prepositional Phrase follows the linking verb "was" as a subject complement.' },
+      { q: `Which sentence contains a 4-word Verb Phrase?`, opts: ['She will definitely arrive tomorrow.', 'The manuscript might have been stolen.', 'They have been playing chess outside.', 'He did not complete the assignment.'], ans: 1, exp: '"might (1) + have (2) + been (3) + stolen (4)" is a 4-word Verb Phrase.' },
+      { q: `In "The committee elected [her] [the new treasurer]," the second Noun Phrase "[the new treasurer]" acts as:`, opts: ['Indirect Object', 'Object Complement', 'Subject Complement', 'Appositive'], ans: 1, exp: 'It renames and completes the direct object "her" after the factitive verb "elected" → Object Complement.' }
+    ]
+  },
+
+  // --------------------------------------------------------------------------
+  // 11. NON-FINITE VERBS: INFINITIVES, GERUNDS & PARTICIPLES (10 CRAZY HARD Qs)
+  // --------------------------------------------------------------------------
+  {
+    id: 'non-finite',
+    num: 11,
+    title: 'Non-Finite Verbs (Gerunds, Infinitives & Dangling Participles)',
+    shortTitle: 'Non-Finite Verbs',
+    rulesHtml: `
+      <p class="mb-3">9th Std HOTS questions on <strong>Non-Finite Verbs</strong> target four notorious exam traps:</p>
+      <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+        <table class="w-full text-xs sm:text-sm text-left">
+          <thead class="bg-slate-100 dark:bg-slate-800/80 text-xs uppercase text-slate-600 dark:text-slate-300">
+            <tr><th class="px-3 py-2">Trap Category</th><th class="px-3 py-2">Rule &amp; Examples</th></tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+            <tr><td class="px-3 py-2 font-bold text-rose-500">1. "TO" + Gerund (V-ing)!</td><td class="px-3 py-2">When "to" is a preposition, use <strong>V-ing</strong>: <em>look forward to <strong>meeting</strong>, accustomed to <strong>waking</strong>, with a view to <strong>improving</strong>, addicted to <strong>gaming</strong></em>.</td></tr>
+            <tr><td class="px-3 py-2 font-bold text-sky-500">2. Bare Infinitive (No "to")</td><td class="px-3 py-2">After <em>let, make, bid, help, had better, would rather</em> + active verbs of perception (<em>see, hear, watch</em>). (Note: Passive <em>made</em> takes <em>to</em>: <em>He was made <strong>to apologize</strong></em>!)</td></tr>
+            <tr><td class="px-3 py-2 font-bold text-emerald-500">3. Meaning-Shift Verbs</td><td class="px-3 py-2"><em>remember/forget + V-ing</em> (past memory) vs <em>+ to-V1</em> (future duty). <em>regret + V-ing</em> (past remorse) vs <em>+ to-V1</em> (bad news announcement).</td></tr>
+            <tr><td class="px-3 py-2 font-bold text-amber-500">4. Dangling Participles</td><td class="px-3 py-2">An opening participial phrase MUST share its subject with the main clause! (<em>Walking down the street, <strong>I</strong> saw a tree</em> ✅, NOT <em>...a tree hit me</em> ❌).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    `,
+    memoryTrick: `<strong>"Look Forward TO + ING"</strong>: Whenever you can put a noun after "to" (<em>I look forward to <u>Sunday</u></em>), "to" is a preposition—so any verb there MUST be a <strong>Gerund (-ing)</strong>!`,
+    trapAlert: `<strong>Active vs Passive "MAKE" Trap:</strong> Active: <em>The coach made him <strong>run</strong></em> (Bare V1). Passive: <em>He was made <strong>to run</strong></em> (To-Infinitive)!`,
+    examples: [
+      `We look forward to <span class="hl">welcoming</span> (Gerund after preposition "to") the chief guest.`,
+      `I regret <span class="hl">to inform</span> (announce bad news) you that I regret <span class="hl">missing</span> (past remorse) your call.`,
+      `<span class="hl">Having completed</span> (Perfect Participle) the experiment, the students cleaned the apparatus.`
+    ],
+    questions: [
+      { q: `The students are eagerly looking forward to ______ the space museum next week.`, opts: ['visit', 'visiting', 'visited', 'have visited'], ans: 1, exp: 'In "look forward to", "to" is a preposition and must be followed by a Gerund (visiting).' },
+      { q: `Active: "The officer made the driver ______ his license." Passive: "The driver was made ______ his license."`, opts: ['show / show', 'show / to show', 'to show / show', 'to show / to show'], ans: 1, exp: '"Make" takes a bare infinitive in Active voice, but reverts to a full to-infinitive in Passive voice.' },
+      { q: `What is the exact difference between:\nA. "I remember locking the main gate."\nB. "I remembered to lock the main gate."`, opts: ['Both mean the exact same thing', 'A = recalling a past action; B = not forgetting a duty before doing it', 'A = future duty; B = past memory', 'A is grammatically incorrect'], ans: 1, exp: 'Remember + gerund = memory of an earlier act; remember + to-infinitive = fulfilling an obligation.' },
+      { q: `You had better ______ immediately, or you would rather ______ for the consequences.`, opts: ['to apologize / to face', 'apologize / face', 'apologizing / facing', 'apologize / to face'], ans: 1, exp: 'Both "had better" and "would rather" take the Bare Infinitive (V1 without "to").' },
+      { q: `Spot the sentence that avoids a DANGLING PARTICIPLE error:`, opts: ['Walking through the botanical garden, a rare orchid caught my eye.', 'Having finished the exam early, the invigilator allowed me to leave.', 'Being a rainy afternoon, we decided to play indoor chess.', 'Exhausted by the steep climb, the summit finally appeared before us.'], ans: 2, exp: 'In C, "Being a rainy afternoon" is an acceptable absolute weather phrase (or non-dangling), whereas in A the orchid wasn’t walking, in B the invigilator didn’t finish the exam, and in D the summit wasn’t exhausted!' },
+      { q: `The committee formed a task force with a view to ______ urban traffic congestion.`, opts: ['reduce', 'reducing', 'reduced', 'have reduced'], ans: 1, exp: '"With a view to" ends in the preposition "to" and always requires a Gerund (reducing).' },
+      { q: `We regret ______ you that your application has been rejected, and we regret ______ so long to reply.`, opts: ['informing / to take', 'to inform / taking', 'to inform / to take', 'informing / taking'], ans: 1, exp: '"Regret + to-infinitive" introduces unpleasant news; "regret + gerund" expresses remorse over a past action.' },
+      { q: `In "His constant complaining annoyed everyone," why is "complaining" a GERUND rather than a Participle?`, opts: ['Because it ends in -ing', 'Because it is modified by a possessive determiner ("His") and acts as the Subject noun', 'Because it follows a verb', 'Because it describes "everyone"'], ans: 1, exp: 'Gerunds act as nouns and take possessive modifiers ("His complaining"), whereas participles act as adjectives.' },
+      { q: `Identify the non-finite form in: "[Having been warned] of the cyclone, the fishermen stayed ashore."`, opts: ['Present Participle', 'Passive Perfect Participle', 'Gerund', 'Bare Infinitive'], ans: 1, exp: '"Having been + V3" is the Passive Perfect Participle, showing an action completed before the main verb.' },
+      { q: `She tried ______ the heavy crate, but it wouldn't budge; so she tried ______ olive oil under the corners.`, opts: ['lifting / to pour', 'to lift / pouring', 'to lift / to pour', 'lifting / pouring'], ans: 1, exp: '"Try + to-infinitive" = make a difficult effort; "try + gerund" = experiment with a method to see if it works.' }
+    ]
+  },
+
+  // --------------------------------------------------------------------------
+  // 12. PHRASAL VERBS (10 CRAZY HARD Qs)
+  // --------------------------------------------------------------------------
+  {
+    id: 'phrasal-verbs',
+    num: 12,
+    title: 'Phrasal Verbs (Idiomatic Nuances & 3-Word Chains)',
+    shortTitle: 'Phrasal Verbs',
+    rulesHtml: `
+      <p class="mb-3">9th Std Samacheer exams love <strong>multi-particle phrasal verbs</strong> and <strong>same-verb particle contrasts</strong> (e.g., <em>call off / call on / call for</em>; <em>put up with / put out / put off</em>):</p>
+      <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+        <table class="w-full text-xs sm:text-sm text-left">
+          <thead class="bg-slate-100 dark:bg-slate-800/80 text-xs uppercase text-slate-600 dark:text-slate-300">
+            <tr><th class="px-3 py-2">Phrasal Verb</th><th class="px-3 py-2">Exact Meaning</th><th class="px-3 py-2">Phrasal Verb</th><th class="px-3 py-2">Exact Meaning</th></tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+            <tr><td class="px-3 py-2 font-bold">call for</td><td class="px-3 py-2">demand / require</td><td class="px-3 py-2 font-bold">call on</td><td class="px-3 py-2">visit briefly / appeal to</td></tr>
+            <tr><td class="px-3 py-2 font-bold">put up with</td><td class="px-3 py-2">tolerate / endure</td><td class="px-3 py-2 font-bold">put out</td><td class="px-3 py-2">extinguish / inconvenience</td></tr>
+            <tr><td class="px-3 py-2 font-bold">bring about</td><td class="px-3 py-2">cause to happen</td><td class="px-3 py-2 font-bold">bring out</td><td class="px-3 py-2">publish / highlight</td></tr>
+            <tr><td class="px-3 py-2 font-bold">look down upon</td><td class="px-3 py-2">despise / feel superior to</td><td class="px-3 py-2 font-bold">look into</td><td class="px-3 py-2">investigate</td></tr>
+            <tr><td class="px-3 py-2 font-bold">give in</td><td class="px-3 py-2">surrender / yield</td><td class="px-3 py-2 font-bold">give away</td><td class="px-3 py-2">betray a secret / distribute</td></tr>
+          </tbody>
+        </table>
+      </div>
+    `,
+    memoryTrick: `<strong>"Pronoun Sandwich Rule":</strong> Separable transitive phrasal verbs MUST trap object pronouns in the middle: <em>Put <strong>it</strong> out!</em> (✅) / <em>Put out it</em> (❌). Three-word phrasal verbs (<em>put up with, look down upon</em>) are NEVER split.`,
+    trapAlert: `<strong>"Give In vs Give Up":</strong> <em>Give up</em> = quit trying/stop a habit; <em>Give in</em> = yield to pressure or surrender to an opponent.`,
+    examples: [
+      `This critical situation <span class="hl">calls for</span> (demands) immediate action.`,
+      `I refuse to <span class="hl">put up with</span> (tolerate) such arrogant behavior any longer.`,
+      `New policies were introduced to <span class="hl">bring about</span> (cause) economic reform.`
+    ],
+    questions: [
+      { q: `A crisis of this magnitude ______ calm leadership and decisive action.`, opts: ['calls off', 'calls for', 'calls in', 'calls at'], ans: 1, exp: '"Call for" means to demand or require.' },
+      { q: `How can you ______ such constant noise from the construction site next door?`, opts: ['put off with', 'put up with', 'put out with', 'put down to'], ans: 1, exp: '"Put up with" is a 3-word phrasal verb meaning to tolerate or endure.' },
+      { q: `The Industrial Revolution ______ sweeping changes in urban society.`, opts: ['brought up', 'brought about', 'brought off', 'brought in'], ans: 1, exp: '"Bring about" means to cause something to happen.' },
+      { q: `Although the defenders were outnumbered, they refused to ______ to the invaders.`, opts: ['give away', 'give in', 'give off', 'give out'], ans: 1, exp: '"Give in" means to surrender or yield to pressure.' },
+      { q: `His nervous trembling ______ the fact that he was hiding the truth.`, opts: ['gave up', 'gave away', 'gave in', 'gave over'], ans: 1, exp: '"Give away" means to unintentionally reveal or betray a secret.' },
+      { q: `A true scholar never ______ people who lack formal education.`, opts: ['looks up to', 'looks down upon', 'looks out for', 'looks forward to'], ans: 1, exp: '"Look down upon" means to regard with contempt or superiority.' },
+      { q: `Firefighters took four hours to ______ the blaze, and when the documents were found, the clerk had to ______.`, opts: ['put off / hand over them', 'put out / hand them over', 'put out / hand over them', 'put away / hand them out'], ans: 1, exp: '"Put out" = extinguish a fire; "hand them over" puts the pronoun "them" between verb and particle.' },
+      { q: `An epidemic of cholera ______ in the flooded district shortly after the monsoon.`, opts: ['broke down', 'broke out', 'broke into', 'broke off'], ans: 1, exp: '"Break out" means to start suddenly (used for wars, fires, diseases).' },
+      { q: `The detective promised to ______ the mysterious disappearance of the archival files.`, opts: ['look after', 'look into', 'look over', 'look through'], ans: 1, exp: '"Look into" means to investigate.' },
+      { q: `She ______ the fainting spell to dehydration and exhaustion.`, opts: ['put up', 'put down', 'put across', 'put by'], ans: 1, exp: '"Put something down to" means to attribute something to a specific cause.' }
+    ]
+  },
+
+  // --------------------------------------------------------------------------
+  // 13. AUXILIARY VERBS & TYPES (10 CRAZY HARD Qs)
+  // --------------------------------------------------------------------------
+  {
+    id: 'auxiliaries',
+    num: 13,
+    title: 'Auxiliary Verbs & Types (Primary, Modals & Semi-Modal Quirks)',
+    shortTitle: 'Auxiliary Verbs',
+    rulesHtml: `
+      <p class="mb-3">Auxiliaries divide into <strong>Primary (BE, DO, HAVE)</strong>, <strong>Pure Modals</strong>, and <strong>Semi-Modals (ought to, used to, need, dare)</strong>. HOTS questions test modal deductions and semi-modal syntax:</p>
+      <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+        <table class="w-full text-xs sm:text-sm text-left">
+          <thead class="bg-slate-100 dark:bg-slate-800/80 text-xs uppercase text-slate-600 dark:text-slate-300">
+            <tr><th class="px-3 py-2">Auxiliary Nuance</th><th class="px-3 py-2">Formula &amp; Meaning</th></tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+            <tr><td class="px-3 py-2 font-bold">needn't have V3 vs didn't need to V1</td><td class="px-3 py-2"><strong>needn't have V3</strong> = did it, though it was unnecessary | <strong>didn't need to V1</strong> = knew it was unnecessary, so didn't do it</td></tr>
+            <tr><td class="px-3 py-2 font-bold">must have V3 vs can't have V3</td><td class="px-3 py-2"><strong>must have V3</strong> = near-100% logical certainty about the past | <strong>can't have V3</strong> = logical impossibility</td></tr>
+            <tr><td class="px-3 py-2 font-bold">used to V1 vs be used to V-ing</td><td class="px-3 py-2"><strong>used to + V1</strong> = discontinued past habit | <strong>be/get used to + V-ing</strong> = accustomed to</td></tr>
+            <tr><td class="px-3 py-2 font-bold">Semi-Modal "NEED / DARE"</td><td class="px-3 py-2">As modal (neg/interrogative): <em>He <strong>need not</strong> go / <strong>Dare</strong> he speak?</em> (no -s, no "to"). As main verb: <em>He doesn't need <strong>to</strong> go</em>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    `,
+    memoryTrick: `<strong>"Modal + HAVE + V3 = Time Machine!"</strong> Adding <em>have + V3</em> after a modal (<em>should have studied, must have forgotten, could have won</em>) shifts the modal meaning into the <strong>PAST</strong>!`,
+    trapAlert: `<strong>"Used to" Trap:</strong> <em>"I used to wake up at 5 AM"</em> (past habit, now stopped) vs <em>"I am used to waking up at 5 AM"</em> (presently accustomed to it—here "used" is an adjective and "to" is a preposition!).`,
+    examples: [
+      `You <span class="hl">needn't have bought</span> an umbrella—the forecast predicted clear skies all week! (Bought unnecessarily)`,
+      `The lights are off and the door is locked; they <span class="hl">must have left</span> already. (Logical deduction)`,
+      `He <span class="hl">need not</span> (semi-modal, no "-s") submit the form today.`
+    ],
+    questions: [
+      { q: `You ______ so much food for the picnic; half of the guests cancelled at the last minute!`, opts: ["didn't need to cook", "needn't have cooked", "mustn't have cooked", "couldn't cook"], ans: 1, exp: '"Needn’t have + V3" means an action was actually performed, even though it turned out to be unnecessary.' },
+      { q: `The grass is soaking wet this morning, though the sky is completely clear now. It ______ heavily during the night.`, opts: ['should have rained', 'must have rained', 'can have rained', 'ought to rain'], ans: 1, exp: '"Must have + V3" expresses a strong logical deduction based on present evidence.' },
+      { q: `Which sentence uses "need" strictly as a SEMI-MODAL AUXILIARY rather than a main verb?`, opts: ['She needs to revise her notes.', 'He need not attend the preliminary session.', 'Do we need extra time?', 'They needed permission to enter.'], ans: 1, exp: 'As a semi-modal in negative sentences, "need" takes no "-s" for 3rd person singular and is followed by a bare infinitive ("need not attend").' },
+      { q: `Contrast:\n1. "I used to drive on the left."\n2. "I am used to driving on the left."`, opts: ['Both express past habits', '1 = past habit no longer done; 2 = currently accustomed to doing it', '1 = present habit; 2 = past habit', '2 is grammatically incorrect'], ans: 1, exp: '"used to + V1" is a semi-modal for past habits; "be used to + V-ing" means "be accustomed to".' },
+      { q: `In "She has had a terrible headache all morning," classify the two uses of "have" in order:`, opts: ['Main Verb + Primary Auxiliary', 'Primary Auxiliary + Main Verb', 'Modal Auxiliary + Primary Auxiliary', 'Both are Modal Auxiliaries'], ans: 1, exp: '"has" is the Primary Auxiliary forming Present Perfect; "had" (V3 of have) is the Main Verb meaning "experienced".' },
+      { q: `How ______ the clerk ______ the confidential files without authorization?`, opts: ['dares / to open', 'dare / open', 'dared / to opened', 'does dare / opening'], ans: 1, exp: 'In interrogatives, semi-modal "dare" inverts directly with the subject and takes a bare infinitive ("dare... open").' },
+      { q: `He ______ have stolen the diamond; he was on a live television broadcast in another city at that exact moment!`, opts: ["mustn't", "can't", "shouldn't", "needn't"], ans: 1, exp: '"Can’t have + V3" expresses logical impossibility in the past.' },
+      { q: `Even if it ______ rain tomorrow, the outdoor convocation will proceed as scheduled.`, opts: ['shall', 'should', 'must', 'used to'], ans: 1, exp: 'In formal conditional clauses ("If it should rain..."), "should" expresses a remote or unlikely possibility.' },
+      { q: `Which auxiliary expresses a moral obligation that was NOT fulfilled in the past?`, opts: ['must help', 'ought to have helped', 'used to help', 'might help'], ans: 1, exp: '"Ought to have + V3" (like "should have + V3") indicates an unfulfilled past duty.' },
+      { q: `In "Do be quiet while the recording is in progress!" what is the grammatical function of "Do"?`, opts: ['Main verb', 'Emphatic Primary Auxiliary', 'Modal Auxiliary', 'Semi-Modal'], ans: 1, exp: '"Do" before an imperative verb ("Do be quiet") acts as an Emphatic Primary Auxiliary.' }
+    ]
+  },
+
+  // --------------------------------------------------------------------------
+  // 14. ALL 12 TENSES: FORMULAS & SEQUENCE TRAPS (10 CRAZY HARD Qs)
+  // --------------------------------------------------------------------------
+  {
+    id: 'tenses',
+    num: 14,
+    title: 'All 12 Tenses: Complete Formulas & Sequence Traps',
+    shortTitle: 'All 12 Tenses',
+    rulesHtml: `
+      <p class="mb-3">Master all <strong>12 Tense Formulas</strong> (Affirmative, Negative, Interrogative) and the <strong>Sequence of Tenses</strong> traps:</p>
+      <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+        <table class="w-full text-[11px] sm:text-xs text-left">
+          <thead class="bg-slate-100 dark:bg-slate-800/90 uppercase text-slate-600 dark:text-slate-300">
+            <tr>
+              <th class="px-2.5 py-2">Tense</th>
+              <th class="px-2.5 py-2 text-sky-500">Affirmative</th>
+              <th class="px-2.5 py-2 text-rose-500">Negative / Interrogative</th>
+              <th class="px-2.5 py-2 text-emerald-500">Example &amp; Signal</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+            <tr><td class="px-2.5 py-1.5 font-bold">1. Simple Present</td><td>S + V1(s/es)</td><td>do/does + not + V1 | Do/Does + S + V1?</td><td>Water <em>freezes</em> at 0°C. (habits/facts)</td></tr>
+            <tr><td class="px-2.5 py-1.5 font-bold">2. Present Cont.</td><td>S + is/am/are + V-ing</td><td>is/am/are + not + V-ing | Is/Are + S + V-ing?</td><td>She <em>is revising</em> now. (at present)</td></tr>
+            <tr><td class="px-2.5 py-1.5 font-bold">3. Present Perfect</td><td>S + has/have + V3</td><td>has/have + not + V3 | Has/Have + S + V3?</td><td>He <em>has just arrived</em>. (already/yet)</td></tr>
+            <tr><td class="px-2.5 py-1.5 font-bold">4. Pres. Perf. Cont.</td><td>S + has/have been + V-ing</td><td>has/have not been + V-ing | Has/Have S been + V-ing?</td><td>It <em>has been raining</em> since dawn.</td></tr>
+            <tr><td class="px-2.5 py-1.5 font-bold">5. Simple Past</td><td>S + V2</td><td>did + not + V1 | Did + S + V1?</td><td>They <em>left</em> yesterday. (ago/in 2020)</td></tr>
+            <tr><td class="px-2.5 py-1.5 font-bold">6. Past Cont.</td><td>S + was/were + V-ing</td><td>was/were + not + V-ing | Was/Were + S + V-ing?</td><td>I <em>was reading</em> when he called.</td></tr>
+            <tr><td class="px-2.5 py-1.5 font-bold">7. Past Perfect</td><td>S + had + V3</td><td>had + not + V3 | Had + S + V3?</td><td>The bus <em>had left</em> before I arrived.</td></tr>
+            <tr><td class="px-2.5 py-1.5 font-bold">8. Past Perf. Cont.</td><td>S + had been + V-ing</td><td>had not been + V-ing | Had S been + V-ing?</td><td>He <em>had been waiting</em> for an hour.</td></tr>
+            <tr><td class="px-2.5 py-1.5 font-bold">9. Simple Future</td><td>S + will/shall + V1</td><td>will + not + V1 | Will + S + V1?</td><td>We <em>will conquer</em> the exam tomorrow.</td></tr>
+            <tr><td class="px-2.5 py-1.5 font-bold">10. Future Cont.</td><td>S + will be + V-ing</td><td>will not be + V-ing | Will S be + V-ing?</td><td>At 10 AM, I <em>will be writing</em>.</td></tr>
+            <tr><td class="px-2.5 py-1.5 font-bold">11. Future Perfect</td><td>S + will have + V3</td><td>will not have + V3 | Will S have + V3?</td><td>By 5 PM, she <em>will have finished</em>.</td></tr>
+            <tr><td class="px-2.5 py-1.5 font-bold">12. Fut. Perf. Cont.</td><td>S + will have been + V-ing</td><td>will not have been + V-ing | Will S have been + V-ing?</td><td>By June, I <em>will have been studying</em> 2 yrs.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    `,
+    memoryTrick: `<strong>3 Golden HOTS Tense Laws:</strong><br/>1. <strong>No "WILL" in Time/Condition Clauses:</strong> After <em>when, before, after, until, as soon as, if</em>, use <strong>Simple Present</strong> for future meaning!<br/>2. <strong>Stative Verbs Hate -ING:</strong> Verbs of state/possession/emotion (<em>know, own, belong, believe, resemble</em>) stay in Simple/Perfect tenses.<br/>3. <strong>Hardly/Scarcely...WHEN &amp; No sooner...THAN:</strong> Trigger <strong>Past Perfect</strong> (<em>had + V3</em>)!`,
+    trapAlert: `<strong>"Did + V2" Double-Past Trap:</strong> Never write <em>"Did he <u>went</u>?"</em>—after <em>did</em>, always revert to <strong>V1</strong> (<em>"Did he <u>go</u>?"</em>).`,
+    examples: [
+      `<span class="hl">No sooner had</span> the bell rung <span class="hl">than</span> the students rushed out. (<strong>Past Perfect + Simple Past</strong>)`,
+      `By the time the rescue team <span class="hl">reaches</span> (Simple Present!) the summit, the climbers <span class="hl">will have endured</span> (Future Perfect!) twelve hours of blizzard.`,
+      `She <span class="hl">has owned</span> (NOT "has been owning"!) this ancestral house since 2010.`
+    ],
+    questions: [
+      { q: `By the time the relief convoy ______ the flooded valley tomorrow morning, the villagers ______ without electricity for seventy-two hours.`, opts: ['will reach / will be', 'reaches / will have been', 'reached / had been', 'reaches / will have been being'], ans: 1, exp: 'Time clauses ("By the time...") use Simple Present ("reaches") for future reference, while the main clause takes Future Perfect ("will have been").' },
+      { q: `No sooner ______ the chief guest ______ the ribbon than the fireworks illuminated the sky.`, opts: ['did / cutted', 'had / cut', 'has / cut', 'was / cutting'], ans: 1, exp: '"No sooner... than" pairs Past Perfect ("had cut"—note cut-cut-cut) with Simple Past ("illuminated").' },
+      { q: `Choose the grammatically CORRECT sentence involving a stative verb:`, opts: ['Professor Menon is owning this rare collection of palm-leaf manuscripts for thirty years.', 'Professor Menon has been owning this rare collection for thirty years.', 'Professor Menon has owned this rare collection for thirty years.', 'Professor Menon owned this rare collection since thirty years.'], ans: 2, exp: '"Own" is a stative verb and resists continuous forms (-ing); use Present Perfect ("has owned") with "for + duration".' },
+      { q: `Hardly ______ the astronauts ______ into orbit when mission control detected a minor pressure drop.`, opts: ['had / entered', 'have / entered', 'did / entered', 'were / entering'], ans: 0, exp: '"Hardly / Scarcely... when" requires Past Perfect inversion ("Hardly had + S + V3... when + Simple Past").' },
+      { q: `Look at the dark clouds gathering over the Western Ghats; it ______ heavily any minute now!`, opts: ['will have rained', 'is going to rain', 'rains', 'has been raining'], ans: 1, exp: 'Predictions based on clear, visible present evidence use "be going to + V1".' },
+      { q: `When I ______ on Dr. Sharma yesterday evening, he ______ his latest research paper for three hours straight.`, opts: ['called / was writing', 'called / had been writing', 'had called / wrote', 'was calling / has been writing'], ans: 1, exp: 'An ongoing duration ("for three hours") leading up to a specific past interruption ("When I called") requires Past Perfect Continuous ("had been writing").' },
+      { q: `I ______ three chapters of the history syllabus so far today, and I ______ the fourth one before midnight.`, opts: ['read / finished', 'have read / will have finished', 'had read / will finish', 'am reading / have finished'], ans: 1, exp: '"So far today" (unfinished time) takes Present Perfect; "before midnight" (future deadline) takes Future Perfect.' },
+      { q: `Identify the tense of the underlined verb: "By next April, Mrs. Lakshmi [will have been teaching] at this school for twenty-five years."`, opts: ['Future Perfect', 'Future Continuous', 'Future Perfect Continuous', 'Present Perfect Continuous'], ans: 2, exp: 'Formula: S + will have been + V-ing = Future Perfect Continuous.' },
+      { q: `Spot the grammatically FLAWLESS sentence:`, opts: ['Shakespeare has written thirty-seven plays.', 'Shakespeare wrote thirty-seven plays.', 'Shakespeare had written thirty-seven plays.', 'Shakespeare was writing thirty-seven plays since 1590.'], ans: 1, exp: 'Because Shakespeare is no longer alive (finished historical period), use Simple Past ("wrote"), NOT Present Perfect.' },
+      { q: `She behaves as if she ______ the chairperson of the entire board, though she only ______ the company last week.`, opts: ['is / joins', 'were / joined', 'was / has joined', 'had been / joins'], ans: 1, exp: 'Unreal present comparisons after "as if / as though" take the subjunctive "were", paired with Simple Past ("joined") for a finished past event.' }
+    ]
+  }
+];
+
+// ============================================================================
+// STATE & PERSISTENCE
+// ============================================================================
+const STORAGE_KEY = 'tn9_crazy_hard_grammar_v1';
+const THEME_KEY = 'tn9_crazy_hard_theme_v1';
+
+let state = {
+  activeView: 'module', // 'module' | 'mock'
+  activeModuleId: MODULES[0].id,
+  answers: {},
+  retryWrongOnly: {},
+  mockExam: null
+};
+
+function loadState() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      if (parsed && typeof parsed === 'object') {
+        state.answers = parsed.answers || {};
+        if (parsed.activeModuleId && MODULES.some(m => m.id === parsed.activeModuleId)) {
+          state.activeModuleId = parsed.activeModuleId;
+        }
+      }
+    }
+    const savedTheme = localStorage.getItem(THEME_KEY);
+    if (savedTheme === 'light') {
+      document.documentElement.classList.remove('dark');
+    } else {
+      document.documentElement.classList.add('dark');
+    }
+  } catch (e) {}
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      answers: state.answers,
+      activeModuleId: state.activeModuleId
+    }));
+  } catch (e) {}
+}
+
+function toggleTheme() {
+  const isDark = document.documentElement.classList.toggle('dark');
+  try { localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light'); } catch (e) {}
+}
+
+function toggleSidebar(force) {
+  const sidebar = document.getElementById('sidebar');
+  const backdrop = document.getElementById('sidebar-backdrop');
+  const isOpen = !sidebar.classList.contains('-translate-x-full');
+  const shouldOpen = typeof force === 'boolean' ? force : !isOpen;
+  if (shouldOpen) {
+    sidebar.classList.remove('-translate-x-full');
+    backdrop.classList.remove('hidden');
+  } else {
+    sidebar.classList.add('-translate-x-full');
+    backdrop.classList.add('hidden');
+  }
+}
+
+// ============================================================================
+// PROGRESS STATS
+// ============================================================================
+function getModuleStats(mod) {
+  const modAns = state.answers[mod.id] || {};
+  let answered = 0, correct = 0;
+  mod.questions.forEach((q, idx) => {
+    if (modAns[idx] !== undefined) {
+      answered++;
+      if (modAns[idx] === q.ans) correct++;
+    }
+  });
+  return { total: mod.questions.length, answered, correct, wrong: answered - correct };
+}
+
+function getGlobalStats() {
+  let total = 0, answered = 0, correct = 0;
+  MODULES.forEach(mod => {
+    const s = getModuleStats(mod);
+    total += s.total;
+    answered += s.answered;
+    correct += s.correct;
+  });
+  return { total, answered, correct, pct: total ? Math.round((answered / total) * 100) : 0 };
+}
+
+function updateGlobalHeader() {
+  const g = getGlobalStats();
+  const textEl = document.getElementById('global-progress-text');
+  const barEl = document.getElementById('global-progress-bar');
+  const scoreEl = document.getElementById('global-score-badge');
+  const mobText = document.getElementById('mobile-progress-text');
+  const mobBar = document.getElementById('mobile-progress-bar');
+  const jumpBtn = document.getElementById('jump-quiz-btn');
+
+  if (textEl) textEl.textContent = `${g.answered} / ${g.total} (${g.pct}%)`;
+  if (barEl) barEl.style.width = `${g.pct}%`;
+  if (scoreEl) scoreEl.textContent = `Score: ${g.correct}/${g.answered}`;
+  if (mobText) mobText.textContent = `${g.answered}/${g.total} (${g.pct}%)`;
+  if (mobBar) mobBar.style.width = `${g.pct}%`;
+
+  if (jumpBtn) {
+    if (state.activeView === 'module') {
+      jumpBtn.classList.remove('hidden');
+      jumpBtn.classList.add('sm:inline-flex');
+    } else {
+      jumpBtn.classList.add('hidden');
+      jumpBtn.classList.remove('sm:inline-flex');
+    }
+  }
+}
+
+// ============================================================================
+// SIDEBAR RENDER
+// ============================================================================
+function renderSidebar() {
+  const nav = document.getElementById('sidebar-nav');
+  nav.innerHTML = MODULES.map(mod => {
+    const s = getModuleStats(mod);
+    const isActive = state.activeView === 'module' && state.activeModuleId === mod.id;
+    const isDone = s.answered === s.total;
+    const badgeClass = isDone
+      ? (s.correct === s.total ? 'bg-emerald-500/20 text-emerald-600 dark:text-emerald-300' : 'bg-amber-500/20 text-amber-700 dark:text-amber-300')
+      : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400';
+
+    return `
+      <button onclick="selectModule('${mod.id}')" class="w-full text-left px-3 py-2.5 rounded-xl flex items-center justify-between gap-2 text-sm transition ${
+        isActive
+          ? 'bg-amber-50 dark:bg-amber-500/15 text-amber-800 dark:text-amber-300 font-bold ring-1 ring-amber-500/40'
+          : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70'
+      }">
+        <span class="flex items-center gap-2.5 truncate">
+          <span class="w-6 h-6 rounded-lg text-xs font-extrabold flex items-center justify-center shrink-0 ${
+            isActive ? 'bg-amber-500 text-slate-950' : 'bg-slate-200/80 dark:bg-slate-800 text-slate-600 dark:text-slate-400'
+          }">${mod.num}</span>
+          <span class="truncate">${mod.shortTitle}</span>
+        </span>
+        <span class="text-[11px] font-bold px-2 py-0.5 rounded-full shrink-0 ${badgeClass}">
+          ${s.answered}/${s.total}
+        </span>
+      </button>
+    `;
+  }).join('');
+}
+
+function selectModule(id) {
+  state.activeView = 'module';
+  state.activeModuleId = id;
+  saveState();
+  toggleSidebar(false);
+  renderAll();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function jumpToQuiz() {
+  const el = document.getElementById('quiz-section');
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// ============================================================================
+// MODULE VIEW RENDER
+// ============================================================================
+function renderModuleView() {
+  const mod = MODULES.find(m => m.id === state.activeModuleId) || MODULES[0];
+  const stats = getModuleStats(mod);
+  const modAns = state.answers[mod.id] || {};
+  const retryMode = !!state.retryWrongOnly[mod.id];
+  const modIndex = MODULES.findIndex(m => m.id === mod.id);
+  const prevMod = modIndex > 0 ? MODULES[modIndex - 1] : null;
+  const nextMod = modIndex < MODULES.length - 1 ? MODULES[modIndex + 1] : null;
+  const letters = ['A', 'B', 'C', 'D'];
+
+  const questionsHtml = mod.questions.map((item, qIdx) => {
+    const userChoice = modAns[qIdx];
+    const isAnswered = userChoice !== undefined;
+    const isCorrect = isAnswered && userChoice === item.ans;
+
+    if (retryMode && isCorrect) return '';
+
+    const optionsHtml = item.opts.map((opt, oIdx) => {
+      let btnStyle = 'border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900 hover:border-amber-400 dark:hover:border-amber-500 hover:bg-amber-50/50 dark:hover:bg-amber-500/10 cursor-pointer';
+      let badgeStyle = 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
+
+      if (isAnswered) {
+        if (oIdx === item.ans) {
+          btnStyle = 'border-emerald-500 bg-emerald-50 dark:bg-emerald-500/15 text-emerald-900 dark:text-emerald-100 ring-1 ring-emerald-500/40 cursor-default';
+          badgeStyle = 'bg-emerald-500 text-white';
+        } else if (oIdx === userChoice) {
+          btnStyle = 'border-rose-500 bg-rose-50 dark:bg-rose-500/15 text-rose-900 dark:text-rose-100 ring-1 ring-rose-500/40 cursor-default';
+          badgeStyle = 'bg-rose-500 text-white';
+        } else {
+          btnStyle = 'border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-900/40 opacity-50 cursor-default';
+        }
+      }
+
+      return `
+        <button ${isAnswered ? 'disabled' : `onclick="answerQuestion('${mod.id}', ${qIdx}, ${oIdx})"`}
+          class="w-full text-left p-3 sm:p-3.5 rounded-xl border transition flex items-center gap-3 ${btnStyle}">
+          <span class="w-7 h-7 rounded-lg text-xs font-extrabold flex items-center justify-center shrink-0 ${badgeStyle}">${letters[oIdx]}</span>
+          <span class="text-sm font-medium leading-snug">${opt}</span>
+        </button>
+      `;
+    }).join('');
+
+    const expHtml = isAnswered ? `
+      <div class="mt-3 p-3.5 rounded-xl text-sm fade-in ${
+        isCorrect
+          ? 'bg-emerald-500/10 border border-emerald-500/30 text-emerald-800 dark:text-emerald-200'
+          : 'bg-rose-500/10 border border-rose-500/30 text-rose-800 dark:text-rose-200'
+      }">
+        <span class="font-extrabold">${isCorrect ? '✓ Boss Move!' : '✗ Trap Triggered!'}</span>
+        <span class="ml-1"><strong>Why?</strong> ${item.exp}</span>
+      </div>
+    ` : '';
+
+    return `
+      <div class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="flex items-start justify-between gap-3 mb-3.5">
+          <p class="font-semibold text-sm sm:text-base leading-relaxed whitespace-pre-line">
+            <span class="text-amber-600 dark:text-amber-400 font-extrabold mr-1.5">Q${qIdx + 1}.</span>${item.q}
+          </p>
+          <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-rose-500/10 text-rose-600 dark:text-rose-400 shrink-0">HOTS</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          ${optionsHtml}
+        </div>
+        ${expHtml}
+      </div>
+    `;
+  }).join('');
+
+  document.getElementById('main-content').innerHTML = `
+    <div class="space-y-6 fade-in">
+      <!-- Module Header -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200 dark:border-slate-800">
+        <div>
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-400">
+              Topic ${mod.num} of ${MODULES.length}
+            </span>
+            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-rose-500/15 text-rose-600 dark:text-rose-400">
+              9th Std Samacheer HOTS
+            </span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">${mod.title}</h2>
+        </div>
+        <button onclick="jumpToQuiz()" class="sm:hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-500 text-slate-950 text-xs font-bold">
+          Jump to Quiz ↓
+        </button>
+      </div>
+
+      <!-- 1. Rules & Formation -->
+      <section class="p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <h3 class="text-base sm:text-lg font-bold mb-3 flex items-center gap-2">
+          <span class="w-7 h-7 rounded-lg bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center text-sm">📘</span>
+          How It's Formed &amp; Board Rules
+        </h3>
+        <div class="text-sm sm:text-[15px] leading-relaxed text-slate-700 dark:text-slate-300">
+          ${mod.rulesHtml}
+        </div>
+      </section>
+
+      <!-- 2. Memory Trick & Exam Trap Alert Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <section class="p-5 rounded-2xl bg-amber-50 dark:bg-amber-500/10 border border-amber-300/80 dark:border-amber-500/30">
+          <h3 class="text-sm sm:text-base font-bold text-amber-800 dark:text-amber-300 mb-1.5 flex items-center gap-2">
+            <span>💡</span> Easy Memory Trick
+          </h3>
+          <p class="text-sm leading-relaxed text-amber-950 dark:text-amber-100">
+            ${mod.memoryTrick}
+          </p>
+        </section>
+
+        <section class="p-5 rounded-2xl bg-rose-50 dark:bg-rose-500/10 border border-rose-300/80 dark:border-rose-500/30">
+          <h3 class="text-sm sm:text-base font-bold text-rose-800 dark:text-rose-300 mb-1.5 flex items-center gap-2">
+            <span>⚠️</span> Exam Trap Alert (95% Fail Here)
+          </h3>
+          <p class="text-sm leading-relaxed text-rose-950 dark:text-rose-100">
+            ${mod.trapAlert}
+          </p>
+        </section>
+      </div>
+
+      <!-- 3. Tricky Exam Examples -->
+      <section class="p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <h3 class="text-base sm:text-lg font-bold mb-3 flex items-center gap-2">
+          <span class="w-7 h-7 rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-sm">🔥</span>
+          Tricky Board-Level Examples
+        </h3>
+        <ul class="space-y-2.5 text-sm sm:text-[15px] text-slate-700 dark:text-slate-300">
+          ${mod.examples.map(ex => `<li class="flex items-start gap-2.5"><span class="text-amber-500 mt-1 font-bold">▸</span><span>${ex}</span></li>`).join('')}
+        </ul>
+      </section>
+
+      <!-- 4. Crazy Hard CBA Quiz -->
+      <section id="quiz-section" class="pt-2 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 rounded-2xl">
+          <div>
+            <h3 class="text-lg sm:text-xl font-extrabold flex items-center gap-2">
+              <span>💀</span> Crazy Hard CBA Quiz (${mod.questions.length} Qs)
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-0.5">
+              Answered: <strong>${stats.answered}/${stats.total}</strong> •
+              Score: <strong class="text-emerald-600 dark:text-emerald-400">${stats.correct}</strong>
+              ${stats.wrong > 0 ? `• Traps Hit: <strong class="text-rose-600 dark:text-rose-400">${stats.wrong}</strong>` : ''}
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            ${stats.wrong > 0 ? `
+              <button onclick="retryWrongOnly('${mod.id}')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 transition shadow-sm">
+                Retry Wrong Only (${stats.wrong})
+              </button>
+            ` : ''}
+            <button onclick="resetModuleQuiz('${mod.id}')" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
+              Reset Topic
+            </button>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          ${questionsHtml || `
+            <div class="p-8 text-center rounded-2xl bg-emerald-500/10 border border-emerald-500/30">
+              <p class="text-lg font-bold text-emerald-700 dark:text-emerald-300">🏆 All traps cleared! You conquered this module.</p>
+            </div>
+          `}
+        </div>
+      </section>
+
+      <!-- Bottom Navigation -->
+      <div class="flex items-center justify-between pt-4 border-t border-slate-200 dark:border-slate-800 gap-3">
+        ${prevMod ? `
+          <button onclick="selectModule('${prevMod.id}')" class="px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-amber-500 text-sm font-semibold transition">
+            ← ${prevMod.num}. ${prevMod.shortTitle}
+          </button>
+        ` : '<div></div>'}
+        ${nextMod ? `
+          <button onclick="selectModule('${nextMod.id}')" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-sm font-bold shadow-sm transition">
+            Next Topic: ${nextMod.num}. ${nextMod.shortTitle} →
+          </button>
+        ` : `
+          <button onclick="openMockExam()" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-rose-600 to-amber-500 text-white text-sm font-bold shadow-sm transition">
+            Enter Boss Mock Exam (25 Qs) 💀
+          </button>
+        `}
+      </div>
+    </div>
+  `;
+}
+
+function answerQuestion(moduleId, qIdx, oIdx) {
+  if (!state.answers[moduleId]) state.answers[moduleId] = {};
+  if (state.answers[moduleId][qIdx] !== undefined) return;
+  state.answers[moduleId][qIdx] = oIdx;
+  saveState();
+  renderAll();
+}
+
+function resetModuleQuiz(moduleId) {
+  delete state.answers[moduleId];
+  state.retryWrongOnly[moduleId] = false;
+  saveState();
+  renderAll();
+}
+
+function retryWrongOnly(moduleId) {
+  const mod = MODULES.find(m => m.id === moduleId);
+  if (!mod || !state.answers[moduleId]) return;
+  mod.questions.forEach((q, idx) => {
+    if (state.answers[moduleId][idx] !== undefined && state.answers[moduleId][idx] !== q.ans) {
+      delete state.answers[moduleId][idx];
+    }
+  });
+  state.retryWrongOnly[moduleId] = true;
+  saveState();
+  renderAll();
+}
+
+// ============================================================================
+// BOSS MOCK EXAM (25 RANDOM CRAZY HARD QUESTIONS)
+// ============================================================================
+function startNewMockExam() {
+  const pool = [];
+  MODULES.forEach(mod => {
+    mod.questions.forEach((q, idx) => {
+      pool.push({
+        moduleId: mod.id,
+        moduleTitle: mod.shortTitle,
+        qIdx: idx,
+        ...q
+      });
+    });
+  });
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  state.mockExam = {
+    questions: pool.slice(0, 25),
+    answers: {}
+  };
+}
+
+function openMockExam() {
+  state.activeView = 'mock';
+  if (!state.mockExam) startNewMockExam();
+  toggleSidebar(false);
+  renderAll();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function answerMockQuestion(mIdx, oIdx) {
+  if (!state.mockExam || state.mockExam.answers[mIdx] !== undefined) return;
+  state.mockExam.answers[mIdx] = oIdx;
+  renderAll();
+}
+
+function restartMockExam() {
+  startNewMockExam();
+  renderAll();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderMockExamView() {
+  const mock = state.mockExam;
+  const total = mock.questions.length;
+  let answered = 0, correct = 0;
+  const topicStats = {};
+
+  mock.questions.forEach((item, idx) => {
+    if (!topicStats[item.moduleId]) {
+      topicStats[item.moduleId] = { title: item.moduleTitle, total: 0, correct: 0, wrong: 0 };
+    }
+    topicStats[item.moduleId].total++;
+    const ch = mock.answers[idx];
+    if (ch !== undefined) {
+      answered++;
+      if (ch === item.ans) {
+        correct++;
+        topicStats[item.moduleId].correct++;
+      } else {
+        topicStats[item.moduleId].wrong++;
+      }
+    }
+  });
+
+  const isFinished = answered === total;
+  const pct = Math.round((correct / total) * 100);
+  const letters = ['A', 'B', 'C', 'D'];
+
+  const weakTopics = Object.entries(topicStats)
+    .filter(([, s]) => s.wrong > 0)
+    .sort((a, b) => b[1].wrong - a[1].wrong);
+
+  const reportHtml = isFinished ? `
+    <div class="p-6 rounded-2xl bg-gradient-to-br from-rose-600/15 via-amber-500/10 to-emerald-500/10 border border-amber-500/40 fade-in">
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-amber-600 dark:text-amber-400">Boss Mock Exam Complete</span>
+          <h3 class="text-2xl font-extrabold mt-0.5">Final Score: ${correct} / ${total} (${pct}%)</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300 mt-1">
+            ${pct >= 84 ? '👑 Legendary! You are ready to crush tomorrow’s 9th Std exam.' : pct >= 60 ? '🔥 Solid fight! Revise the weak topics below before sleeping.' : '⚡ Good warm-up! Click your weak topics below to master their rules.'}
+          </p>
+        </div>
+        <button onclick="restartMockExam()" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-sm font-bold shadow-sm transition">
+          New 25-Q Boss Exam
+        </button>
+      </div>
+      ${weakTopics.length > 0 ? `
+        <div class="mt-4 pt-4 border-t border-slate-200 dark:border-slate-700/60">
+          <h4 class="text-sm font-bold mb-2.5 text-rose-600 dark:text-rose-400">⚠️ Weak Topic Diagnosis (Click to Revise):</h4>
+          <div class="flex flex-wrap gap-2">
+            ${weakTopics.map(([mId, s]) => `
+              <button onclick="selectModule('${mId}')" class="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-rose-300 dark:border-rose-500/40 text-xs font-semibold hover:border-amber-500 transition">
+                ${s.title}: ${s.wrong} wrong → Revise
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      ` : `
+        <p class="text-sm font-bold text-emerald-600 dark:text-emerald-400 mt-2">🏆 100% Boss Accuracy — Zero weak areas detected!</p>
+      `}
+    </div>
+  ` : '';
+
+  const questionsHtml = mock.questions.map((item, idx) => {
+    const ch = mock.answers[idx];
+    const isAns = ch !== undefined;
+    const isCor = isAns && ch === item.ans;
+
+    const optsHtml = item.opts.map((opt, oIdx) => {
+      let cls = 'border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900 hover:border-amber-400 hover:bg-amber-50/40 dark:hover:bg-amber-500/10 cursor-pointer';
+      let bCls = 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
+      if (isAns) {
+        if (oIdx === item.ans) {
+          cls = 'border-emerald-500 bg-emerald-50 dark:bg-emerald-500/15 text-emerald-900 dark:text-emerald-100 cursor-default';
+          bCls = 'bg-emerald-500 text-white';
+        } else if (oIdx === ch) {
+          cls = 'border-rose-500 bg-rose-50 dark:bg-rose-500/15 text-rose-900 dark:text-rose-100 cursor-default';
+          bCls = 'bg-rose-500 text-white';
+        } else {
+          cls = 'border-slate-200 dark:border-slate-800 opacity-50 cursor-default';
+        }
+      }
+      return `
+        <button ${isAns ? 'disabled' : `onclick="answerMockQuestion(${idx}, ${oIdx})"`}
+          class="w-full text-left p-3 rounded-xl border transition flex items-center gap-3 ${cls}">
+          <span class="w-7 h-7 rounded-lg text-xs font-extrabold flex items-center justify-center shrink-0 ${bCls}">${letters[oIdx]}</span>
+          <span class="text-sm font-medium">${opt}</span>
+        </button>
+      `;
+    }).join('');
+
+    return `
+      <div class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-700 dark:text-amber-300">${item.moduleTitle}</span>
+          <span class="text-xs text-slate-400 font-semibold">${idx + 1} / ${total}</span>
+        </div>
+        <p class="font-semibold text-sm sm:text-base mb-3.5 whitespace-pre-line">${item.q}</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${optsHtml}</div>
+        ${isAns ? `
+          <div class="mt-3 p-3 rounded-xl text-sm fade-in ${
+            isCor ? 'bg-emerald-500/10 border border-emerald-500/30 text-emerald-800 dark:text-emerald-200'
+                  : 'bg-rose-500/10 border border-rose-500/30 text-rose-800 dark:text-rose-200'
+          }">
+            <strong>${isCor ? '✓ Boss Move!' : '✗ Trap Triggered!'}</strong> <strong>Why?</strong> ${item.exp}
+          </div>
+        ` : ''}
+      </div>
+    `;
+  }).join('');
+
+  document.getElementById('main-content').innerHTML = `
+    <div class="space-y-6 fade-in">
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200 dark:border-slate-800">
+        <div>
+          <span class="inline-block text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-rose-500/15 text-rose-600 dark:text-rose-400 mb-2">
+            9th Std HOTS Simulation
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">💀 Boss Mock Exam (25 Random Qs)</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Answered: <strong>${answered}/${total}</strong> • Current Score: <strong class="text-emerald-600 dark:text-emerald-400">${correct}</strong></p>
+        </div>
+        <button onclick="restartMockExam()" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-xs font-bold transition">
+          Shuffle New 25 Qs
+        </button>
+      </div>
+
+      ${reportHtml}
+      <div class="space-y-4">${questionsHtml}</div>
+      ${isFinished ? reportHtml : ''}
+    </div>
+  `;
+}
+
+// ============================================================================
+// RESET ALL MODAL
+// ============================================================================
+function showResetAllConfirm() {
+  const m = document.getElementById('confirm-modal');
+  m.classList.remove('hidden');
+  m.classList.add('flex');
+}
+function closeConfirmModal() {
+  const m = document.getElementById('confirm-modal');
+  m.classList.add('hidden');
+  m.classList.remove('flex');
+}
+function confirmResetAll() {
+  state.answers = {};
+  state.retryWrongOnly = {};
+  state.mockExam = null;
+  saveState();
+  closeConfirmModal();
+  renderAll();
+}
+
+// ============================================================================
+// MASTER RENDER & INIT
+// ============================================================================
+function renderAll() {
+  updateGlobalHeader();
+  renderSidebar();
+  if (state.activeView === 'mock') {
+    renderMockExamView();
+  } else {
+    renderModuleView();
+  }
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  loadState();
+  renderAll();
+});
+</script>
+</body>
+</html>
